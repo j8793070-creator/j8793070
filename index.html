@@ -874,6 +874,44 @@
       window.speechSynthesis.speak(utter);
     });
 
+    // 語音服務遭拒或無法連線時，提供文字備援，避免學生無法完成測驗。
+    function showManualSpeechFallback(question) {
+      let panel = $('manual-speech-fallback');
+      if (!panel) {
+        panel = document.createElement('div');
+        panel.id = 'manual-speech-fallback';
+        panel.className = 'mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-left';
+        panel.innerHTML = `
+          <p class="text-sm font-bold text-amber-900 mb-1">語音辨識服務目前無法使用</p>
+          <p class="text-xs text-amber-800 mb-2">請學生唸出題目後，由老師輸入學生實際唸出的英文，系統會照原本規則評分。</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="manual-speech-text" type="text" autocomplete="off" placeholder="輸入學生唸出的英文"
+              class="min-w-0 flex-1 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm">
+            <button id="manual-speech-submit" type="button"
+              class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-bold text-white hover:bg-amber-700">送出評分</button>
+          </div>`;
+        $('quiz-interim-text').insertAdjacentElement('afterend', panel);
+        $('manual-speech-submit').addEventListener('click', () => {
+          const text = $('manual-speech-text').value.trim();
+          if (!text) {
+            $('manual-speech-text').focus();
+            return;
+          }
+          const currentQuestion = state.questions[state.currentIndex];
+          if (!currentQuestion || currentQuestion.attempts.length >= 3) return;
+          const result = scoreAttempt([text], currentQuestion);
+          currentQuestion.attempts.push(result);
+          renderAttempts();
+          $('quiz-rec-status').textContent = `文字備援評分：${result.score} / ${currentQuestion.maxScore} 分（輸入：「${result.heard}」）`;
+          panel.classList.add('hidden');
+          $('manual-speech-text').value = '';
+        });
+      }
+      panel.classList.remove('hidden');
+      $('manual-speech-text').value = '';
+      $('manual-speech-text').focus();
+    }
+
     // 開始/停止錄音
     // 使用連續辨識 + 靜音後結束 + 意外 onend 自動重啟，降低短暫中斷。
     $('btn-record').addEventListener('click', async () => {
@@ -881,6 +919,11 @@
       if (state.isRecording || q.attempts.length >= 3) return;
 
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const isAppleMobileDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isSafariBrowser = /Safari/.test(navigator.userAgent) &&
+        !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+      const useIPadSafariMode = isAppleMobileDevice && isSafariBrowser;
       if (!SpeechRec) {
         $('quiz-rec-status').textContent = '❌ 此瀏覽器不支援語音辨識，請使用最新版 Chrome 或 Edge。';
         return;
@@ -979,8 +1022,9 @@
         currentRec = rec;
         state.recognition = rec;
         rec.lang = 'en-US';
-        rec.continuous = true;
-        rec.interimResults = true;
+        // iPad Safari 使用單次辨識，避免連續辨識工作反覆重啟時觸發 Siri 音訊服務拒絕。
+        rec.continuous = !useIPadSafariMode;
+        rec.interimResults = !useIPadSafariMode;
         rec.maxAlternatives = 5;
 
         rec.onstart = () => {
@@ -1015,6 +1059,12 @@
           const err = event.error || '';
           // no-speech / network / aborted 有時是瀏覽器服務短暫中斷，交由 onend 重啟。
           if (['no-speech', 'network', 'aborted'].includes(err)) {
+            if (err === 'network' && useIPadSafariMode) {
+              manuallyStopped = true;
+              finalizeResult('❌ iPad Safari 無法連線至 Siri 語音辨識服務。請確認 iPad 已連上網路、Siri 已開啟，再重新錄音；也可以先使用文字備援完成本題。');
+              showManualSpeechFallback(q);
+              return;
+            }
             if (err === 'network') {
               $('quiz-rec-status').textContent = '網路語音服務短暫中斷，正在嘗試重新連線...';
             }
@@ -1022,7 +1072,15 @@
           }
           if (err === 'not-allowed' || err === 'service-not-allowed') {
             manuallyStopped = true;
-            finalizeResult('❌ 瀏覽器拒絕語音辨識。請確認網址列的麥克風權限為「允許」、Windows／macOS 系統也允許瀏覽器使用麥克風，然後重新整理頁面。若仍失敗，請改用最新版 Chrome 或 Edge。');
+            const safariHelp = useIPadSafariMode
+              ? 'iPad Safari 的語音辨識依賴 Siri 語音服務。請到「設定」>「Siri」（部分版本為「Apple Intelligence 與 Siri」或「Siri 與搜尋」）開啟 Siri，確認網路正常，完全關閉後重新開啟 Safari，再從 Safari 直接進入 GitHub Pages 網址。若目前是從主畫面加入的網頁 App 開啟，請改用 Safari 分頁開啟。'
+              : '請確認瀏覽器允許語音辨識，並檢查網路及裝置的語音服務設定。';
+            finalizeResult(`❌ 語音辨識服務遭拒（${err}）。${safariHelp} 可先使用下方文字備援完成本題。`);
+            showManualSpeechFallback(q);
+          } else if (err === 'network') {
+            manuallyStopped = true;
+            finalizeResult('❌ 語音辨識服務連線失敗，請檢查網路或使用文字備援完成本題。');
+            showManualSpeechFallback(q);
           } else if (err === 'audio-capture') {
             manuallyStopped = true;
             finalizeResult('❌ 找不到麥克風裝置，請檢查裝置設定。');
@@ -1035,6 +1093,11 @@
         rec.onend = () => {
           if (handled || !state.isRecording) return;
           if (manuallyStopped || state.stopRequested) { finalizeResult(); return; }
+          if (useIPadSafariMode) {
+            // iOS Safari 的單次辨識結束即完成本次作答，不自動重啟辨識服務。
+            finalizeResult(finalAlternatives.length ? undefined : '⚠️ Safari 沒有收到清楚的英文語音。請再按一次錄音，並確認 Siri 已開啟。');
+            return;
+          }
           // 有些瀏覽器會自行結束一次辨識工作；仍在錄音時自動開新工作。
           if (restartCount >= 12) {
             finalizeResult('⚠️ 語音服務多次中斷，請檢查網路後再試一次。');
@@ -1051,7 +1114,9 @@
           startupTimer = setTimeout(() => {
             if (!handled && state.isRecording && currentRec === rec) {
               manuallyStopped = true;
-              finalizeResult('⚠️ 麥克風啟動逾時，語音辨識服務沒有回應。請確認使用最新版 Chrome／Edge、網站麥克風權限已允許，並檢查網路是否可連線至語音服務。');
+              finalizeResult(useIPadSafariMode
+                ? '⚠️ iPad Safari 語音辨識啟動逾時。請確認「設定」中的 Siri 已開啟、網路正常，並使用 Safari 一般分頁直接開啟網站；然後重新按一次錄音。'
+                : '⚠️ 麥克風啟動逾時，語音辨識服務沒有回應。請確認網站麥克風權限已允許，並檢查網路是否可連線至語音服務。');
             }
           }, 8000);
         } catch (e) {
