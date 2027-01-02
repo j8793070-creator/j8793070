@@ -1,1393 +1,847 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>115學年度 永安國小四年級上學期 第2次英語口說測驗</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ocean: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              200: '#bae6fd',
-              300: '#7dd3fc',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              800: '#075985',
-              900: '#0c4a6e',
-            },
-            sunny: {
-              50: '#fefce8',
-              100: '#fef9c3',
-              200: '#fef08a',
-              300: '#fde047',
-              400: '#facc15',
-              500: '#eab308',
-              600: '#ca8a04',
-            }
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #fef9c3 100%);
-      min-height: 100vh;
-    }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.92); opacity: 0.9; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
-    }
-    .recording-pulse::before {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 9999px;
-      border: 4px solid #ef4444;
-      animation: pulse-ring 1.3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-    }
-    .fade-in {
-      animation: fadeIn 0.25s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口說大挑戰｜115學年度永安國小四年級上學期第2次口說測驗</title>
+<style>
+  :root{--bg:#e8f4f8;--surface:#fff;--text:#07304a;--dim:#4a6b7d;--border:#c9e2ec;--accent:#0e7c86;--coral:#ff7a59;--seafoam:#2ec4a6;--danger:#e5484d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-rounded,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .topbar{display:flex;justify-content:flex-end;padding-top:8px}
+  .ghost{background:var(--surface);color:var(--dim);font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:0 1px 4px rgba(7,48,74,.12)}
+  .hero{text-align:center;padding-top:8px}
+  .badge{width:84px;height:84px;margin:0 auto;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;box-shadow:0 8px 20px rgba(14,124,134,.35)}
+  h1{font-size:36px;margin:16px 0 6px;letter-spacing:.04em}
+  .subtitle{color:var(--dim);font-weight:600;margin:0}
+  .intro{max-width:480px;margin:14px auto 0;line-height:1.6}
+  h2{font-size:19px;margin:28px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .cat{background:var(--surface);border:4px solid transparent;border-radius:20px;padding:16px;text-align:left;box-shadow:0 1px 4px rgba(7,48,74,.1);color:var(--text)}
+  .cat.selected{border-color:var(--coral)}
+  .cat .dot{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+  .cat .name{display:block;font-size:19px;font-weight:900;margin-top:8px}
+  .cat .sub{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+  .cat .count{display:block;color:var(--accent);font-weight:800;font-size:14px;margin-top:4px}
+  input[type=text],input[type=password],select,textarea{width:100%;border:2px solid var(--border);border-radius:16px;background:var(--surface);padding:14px 16px;font-size:17px;font-family:inherit;color:var(--text);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  .hint{color:var(--dim);font-size:14px;margin-top:8px}
+  .primary{width:100%;margin-top:28px;background:var(--coral);color:#fff;font-size:24px;font-weight:900;border-radius:999px;padding:20px;box-shadow:0 10px 24px rgba(255,122,89,.4)}
+  .primary:disabled{opacity:.45}
+  .secondary{width:100%;margin-top:12px;background:var(--accent);color:#fff;font-size:22px;font-weight:900;border-radius:999px;padding:18px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+  .pill{background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 1px 4px rgba(7,48,74,.1);color:var(--text)}
+  .progress{height:16px;background:var(--surface);border-radius:999px;overflow:hidden;margin-top:14px}
+  .progress>div{height:100%;background:var(--seafoam);border-radius:999px;transition:width .3s}
+  .instruction{text-align:center;font-size:21px;font-weight:900;margin:24px 0 0}
+  .playwrap{display:flex;flex-direction:column;align-items:center;margin-top:16px}
+  .play{width:144px;height:144px;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 12px 28px rgba(14,124,134,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .play .icon{font-size:52px;line-height:1}
+  .play .label{font-weight:900}
+  .play:active{transform:scale(.96)}
+  .slow-on{background:var(--coral)!important;color:#fff!important}
+  .options{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+  @media(min-width:640px){.options{grid-template-columns:1fr 1fr}}
+  .option{display:flex;align-items:center;gap:12px;background:var(--surface);border:4px solid var(--border);border-radius:20px;padding:18px;text-align:left;box-shadow:0 1px 4px rgba(7,48,74,.1);color:var(--text)}
+  .option .letter{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+  .option .text{font-size:24px;font-weight:900}
+  .option.right{border-color:var(--seafoam);background:rgba(46,196,166,.14)}
+  .option.wrong{border-color:var(--danger);background:rgba(229,72,77,.1)}
+  .option.dim{opacity:.55}
+  .feedback{margin-top:20px;border-radius:20px;padding:20px}
+  .feedback.ok{background:rgba(46,196,166,.15)}
+  .feedback.bad{background:rgba(229,72,77,.1)}
+  .feedback .big{font-size:21px;font-weight:900;margin:0}
+  .feedback p{margin:6px 0 0;font-size:17px}
+  .score{text-align:center;padding-top:28px}
+  .stars{font-size:52px;letter-spacing:8px;color:var(--border)}
+  .stars .on{color:var(--coral)}
+  .score-num{font-size:76px;font-weight:900;margin:8px 0 0}
+  .review{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:12px}
+  .review li{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 1px 4px rgba(7,48,74,.1)}
+  .mark{width:40px;height:40px;flex-shrink:0;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+  .mark.ok{background:var(--seafoam)} .mark.bad{background:var(--danger)}
+  .grow{flex:1;min-width:0}
+  .card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 1px 4px rgba(7,48,74,.1);margin-top:12px}
+  .card.inactive{opacity:.6}
+  .tag{display:inline-block;background:var(--bg);color:var(--accent);font-weight:900;font-size:14px;border-radius:999px;padding:4px 12px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .small{background:var(--bg);color:var(--text);font-weight:800;border-radius:999px;padding:9px 16px}
+  .small.danger{color:var(--danger)}
+  .small.solid{background:var(--danger);color:#fff}
+  .small.accent{background:var(--accent);color:#fff}
+  .small.coral{background:var(--coral);color:#fff}
+  .tabs{display:flex;gap:8px;margin-top:20px}
+  .tab{flex:1;border-radius:999px;padding:13px;font-size:18px;font-weight:900;background:var(--surface);color:var(--dim)}
+  .tab.on{background:var(--accent);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--surface);border-radius:20px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(7,48,74,.1)}
+  .stat .num{font-size:30px;font-weight:900}
+  .stat .lbl{color:var(--dim);font-weight:700;font-size:14px;margin-top:2px}
+  label.f{display:block;font-weight:800;margin:16px 0 6px}
+  .optrow{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .optrow input[type=radio]{width:24px;height:24px;accent-color:var(--seafoam)}
+  .error{color:var(--danger);font-weight:800;margin-top:12px}
+  .notice{color:var(--accent);font-weight:800;margin-top:14px}
+  .formcard{border:4px solid var(--coral)}
+  .targetcard{background:var(--surface);border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 1px 4px rgba(7,48,74,.1);margin-top:16px}
+  .target{font-size:60px;font-weight:900;line-height:1.15;margin:0}
+  .target.long{font-size:38px}
+  .hintchip{display:inline-block;background:var(--bg);color:var(--dim);font-weight:800;border-radius:999px;padding:6px 16px;font-size:17px}
+  .mic{width:150px;height:150px;border-radius:50%;background:var(--coral);color:#fff;box-shadow:0 12px 28px rgba(255,122,89,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px}
+  .mic .icon{font-size:46px;line-height:1}
+  .mic .label{font-weight:900;line-height:1.3}
+  .mic:active{transform:scale(.96)}
+  .mic:disabled{opacity:.4}
+  .mic.listening{background:var(--danger);animation:pulse 1.1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @media (prefers-reduced-motion: reduce){.mic.listening{animation:none}}
+  .heard{font-size:18px;font-weight:800;min-height:26px;margin:10px 0 0;text-align:center}
+  .wordchip{display:inline-block;background:var(--surface);color:var(--dim);border-radius:999px;padding:4px 14px;font-size:20px;font-weight:900;margin:2px}
+  .wordchip.on{background:rgba(46,196,166,.28);color:var(--text)}
+  .grid.parts{grid-template-columns:1fr}
+  @media(min-width:640px){.grid.parts{grid-template-columns:repeat(3,1fr)}}
+  .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .partchip{display:inline-block;background:var(--accent);color:#fff;font-weight:900;border-radius:999px;padding:7px 16px}
+  .cuebox{position:relative;width:176px;height:176px;margin:22px auto 4px;background:var(--bg);border-radius:20px;display:flex;align-items:center;justify-content:center}
+  .cueemoji{font-size:104px;line-height:1}
+  .cuebadge{position:absolute;right:-12px;top:-12px;width:56px;height:56px;border-radius:50%;color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(7,48,74,.3)}
+  .cuebadge.yes{background:var(--seafoam)} .cuebadge.no{background:var(--danger)}
+  .attempts{display:flex;align-items:center;gap:8px;color:var(--dim);font-weight:800;font-size:14px;margin:12px 0 0}
+  .dots{display:inline-flex;gap:6px}
+  .dot3{width:14px;height:14px;border-radius:50%;background:var(--border)}
+  .dot3.used{background:var(--coral)}
+  .partstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:16px auto 0}
+</style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-sunny-200">
+<body>
+<main id="app"></main>
+<script>
+var EMBEDDED_QUESTIONS = [{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"fan","options":["fan","van","fat","fest"],"correctIndex":0,"explanation":"fan 是「扇子／電風扇」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"fox","options":["fox","box","fax","fix"],"correctIndex":0,"explanation":"fox 是「狐狸」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"fat","options":["fat","vat","fan","cat"],"correctIndex":0,"explanation":"fat 是「胖的」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"fest","options":["fest","vest","best","fist"],"correctIndex":0,"explanation":"fest 是「慶典」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"vat","options":["vat","fat","van","vet"],"correctIndex":0,"explanation":"vat 是「大桶／缸」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"van","options":["van","fan","vat","vest"],"correctIndex":0,"explanation":"van 是「廂型車」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"vest","options":["vest","vet","fest","west"],"correctIndex":0,"explanation":"vest 是「背心」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"vet","options":["vet","vest","vat","wet"],"correctIndex":0,"explanation":"vet 是「獸醫」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"gum","options":["gum","gas","gut","gap"],"correctIndex":0,"explanation":"gum 是「口香糖」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"gas","options":["gas","gap","gum","gut"],"correctIndex":0,"explanation":"gas 是「汽油／氣體」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"gut","options":["gut","cut","gum","got"],"correctIndex":0,"explanation":"gut 是「腸道」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"gap","options":["gap","cap","gas","gum"],"correctIndex":0,"explanation":"gap 是「間隙／缺口」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"cap","options":["cap","cat","cop","gap"],"correctIndex":0,"explanation":"cap 是「帽子」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"cat","options":["cat","cap","cut","cot"],"correctIndex":0,"explanation":"cat 是「貓」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"cop","options":["cop","cap","cup","cut"],"correctIndex":0,"explanation":"cop 是「警察」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"cut","options":["cut","cat","cop","gut"],"correctIndex":0,"explanation":"cut 是「切／剪」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"zit","options":["zit","zip","sit","zest"],"correctIndex":0,"explanation":"zit 是「疹子／青春痘」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"zag","options":["zag","sack","Zack","gas"],"correctIndex":0,"explanation":"zag 是「急彎」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"Zack","options":["Zack","sack","zag","zip"],"correctIndex":0,"explanation":"Zack 是「人名 Zack」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"zip","options":["zip","sip","zit","zag"],"correctIndex":0,"explanation":"zip 是「拉鍊」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"sit","options":["sit","sip","zit","sun"],"correctIndex":0,"explanation":"sit 是「坐」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"sun","options":["sun","sit","sack","sip"],"correctIndex":0,"explanation":"sun 是「太陽」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"sack","options":["sack","Zack","zag","sip"],"correctIndex":0,"explanation":"sack 是「麻布袋」。注意開頭和結尾的發音喔！","active":true},{"category":"phonics","instruction":"聽一聽，選出你聽到的單字。","spokenText":"sip","options":["sip","zip","sit","sack"],"correctIndex":0,"explanation":"sip 是「小口喝」。注意開頭和結尾的發音喔！","active":true},{"category":"rooms","instruction":"聽一聽，他說的是哪一個房間？","spokenText":"dining room","options":["飯廳","臥室","浴室","廚房"],"correctIndex":0,"explanation":"dining room 是「飯廳」，吃飯的地方。","active":true},{"category":"rooms","instruction":"聽一聽，他說的是哪一個房間？","spokenText":"bathroom","options":["浴室","臥室","客廳","飯廳"],"correctIndex":0,"explanation":"bathroom 是「浴室」，洗澡上廁所的地方。","active":true},{"category":"rooms","instruction":"聽一聽，他說的是哪一個房間？","spokenText":"bedroom","options":["臥室","浴室","廚房","客廳"],"correctIndex":0,"explanation":"bedroom 是「臥室」，睡覺的地方。bed 是床喔！","active":true},{"category":"rooms","instruction":"聽一聽，他說的是哪一個房間？","spokenText":"kitchen","options":["廚房","飯廳","臥室","浴室"],"correctIndex":0,"explanation":"kitchen 是「廚房」，煮飯菜的地方。","active":true},{"category":"rooms","instruction":"聽一聽，他說的是哪一個房間？","spokenText":"living room","options":["客廳","飯廳","臥室","廚房"],"correctIndex":0,"explanation":"living room 是「客廳」，全家人一起休息聊天的地方。","active":true},{"category":"pets","instruction":"聽一聽，他說的是哪一種寵物？","spokenText":"bird","options":["鳥","兔子","魚","烏龜"],"correctIndex":0,"explanation":"bird 是「鳥」。","active":true},{"category":"pets","instruction":"聽一聽，他說的是哪一種寵物？","spokenText":"rabbit","options":["兔子","狗","貓","鳥"],"correctIndex":0,"explanation":"rabbit 是「兔子」，有長長的耳朵。","active":true},{"category":"pets","instruction":"聽一聽，他說的是哪一種寵物？","spokenText":"dog","options":["狗","貓","魚","兔子"],"correctIndex":0,"explanation":"dog 是「狗」。","active":true},{"category":"pets","instruction":"聽一聽，他說的是哪一種寵物？","spokenText":"fish","options":["魚","鳥","烏龜","狗"],"correctIndex":0,"explanation":"fish 是「魚」，在水裡游泳。","active":true},{"category":"pets","instruction":"聽一聽，他說的是哪一種寵物？","spokenText":"cat","options":["貓","狗","兔子","魚"],"correctIndex":0,"explanation":"cat 是「貓」。","active":true},{"category":"pets","instruction":"聽一聽，他說的是哪一種寵物？","spokenText":"turtle","options":["烏龜","魚","鳥","貓"],"correctIndex":0,"explanation":"turtle 是「烏龜」，走路慢慢的。","active":true},{"category":"sentences","instruction":"聽一聽對話，媽媽在哪裡？","spokenText":"Where's Mom? She's in the kitchen.","options":["廚房","臥室","浴室","客廳"],"correctIndex":0,"explanation":"She's in the kitchen. 媽媽在廚房。Where's 是「在哪裡」。","active":true},{"category":"sentences","instruction":"聽一聽對話，爸爸在哪裡？","spokenText":"Where's Dad? He's in the living room.","options":["客廳","飯廳","臥室","浴室"],"correctIndex":0,"explanation":"He's in the living room. 爸爸在客廳。","active":true},{"category":"sentences","instruction":"聽一聽對話，奶奶在哪裡？","spokenText":"Where's Grandma? She's in the bedroom.","options":["臥室","廚房","客廳","飯廳"],"correctIndex":0,"explanation":"She's in the bedroom. 奶奶在臥室。","active":true},{"category":"sentences","instruction":"聽一聽對話，爺爺在哪裡？","spokenText":"Where's Grandpa? He's in the bathroom.","options":["浴室","臥室","飯廳","廚房"],"correctIndex":0,"explanation":"He's in the bathroom. 爺爺在浴室。","active":true},{"category":"sentences","instruction":"聽一聽對話，姊姊在哪裡？","spokenText":"Where's my sister? She's in the dining room.","options":["飯廳","客廳","浴室","臥室"],"correctIndex":0,"explanation":"She's in the dining room. 姊姊在飯廳。","active":true},{"category":"sentences","instruction":"聽一聽對話，回答是什麼？","spokenText":"Do you have a dog? Yes, I do.","options":["是，我有一隻狗。","不，我沒有狗。","牠在廚房。","我有一隻貓。"],"correctIndex":0,"explanation":"Do you have a dog? 你有狗嗎？Yes, I do. 是的，我有。","active":true},{"category":"sentences","instruction":"聽一聽對話，回答是什麼？","spokenText":"Do you have a turtle? No, I don't.","options":["不，我沒有烏龜。","是，我有一隻烏龜。","牠在客廳。","我有一隻魚。"],"correctIndex":0,"explanation":"Do you have a turtle? 你有烏龜嗎？No, I don't. 不，我沒有。","active":true},{"category":"sentences","instruction":"聽一聽對話，回答是什麼？","spokenText":"Do you have a rabbit? Yes, I do.","options":["是，我有一隻兔子。","不，我沒有兔子。","牠在臥室。","我有一隻鳥。"],"correctIndex":0,"explanation":"Do you have a rabbit? 你有兔子嗎？Yes, I do. 是的，我有。","active":true}];
+var DEFAULT_PASSWORD_HASH = "sha256:1011b22e0ed303004a3b255f00a13daa102ec045ac0c7b5d21bbce1d2f6364db";
+var Q_KEY = "koushuo_questions_v1";
+var R_KEY = "koushuo_results_v1";
+var PW_KEY = "koushuo_admin_password_v1";
+var CATEGORIES = {
+  exam:{label:"口試 18 題",sub:"",color:"#0e7c86",mark:"試"},
+  all:{label:"全部混合",sub:"所有題型隨機出題",color:"#0e7c86",mark:"全"},
+  phonics:{label:"發音單字",sub:"v、f、g、c、s、z 代表單字",color:"#ff7a59",mark:"音"},
+  rooms:{label:"居家房間",sub:"第3課 dining room…",color:"#2ec4a6",mark:"房"},
+  pets:{label:"家中寵物",sub:"第4課 bird、rabbit…",color:"#f4a259",mark:"寵"},
+  sentences:{label:"課文句子",sub:"Where's…? Do you have…?",color:"#5b8e7d",mark:"句"},
+  custom:{label:"老師自訂",sub:"老師新增的題目",color:"#7c6bb0",mark:"訂"}
+};
+var state = {view:"home",category:"all",className:"",seatNo:"",name:"",practice:false,micPhase:"idle",micHeard:"",micMessage:"",bestTranscript:"",bestRatio:-1,quiz:[],index:0,phase:"ready",transcript:"",interim:"",attempts:0,manualPass:false,manualAvailable:false,recogError:"",showHint:false,answers:[],slow:false,startedAt:0,adminAuthed:false,adminTab:"results",editing:-1,notice:"",error:"",confirmDelete:-1,confirmClear:false,filter:"all",search:""};
 
-  <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-ocean-200 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 text-white flex items-center justify-center shadow-md shrink-0 text-xl">
-          🎤
-        </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-black text-ocean-900 truncate">永安國小 四年級英語口說測驗</h1>
-          <p class="text-[11px] sm:text-xs text-ocean-600 font-medium">115學年度上學期・第2次測驗（共18題・滿分20分）</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-open-admin" class="px-3 py-1.5 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-700 border border-ocean-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-          <span>🔐</span><span class="hidden sm:inline">教師後台</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- 主內容區 -->
-  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
-
-    <!-- ==================== 視圖 1：學生登入與麥克風測試 ==================== -->
-    <section id="view-login" class="fade-in">
-      <div class="bg-white rounded-3xl shadow-xl border border-ocean-100 p-6 sm:p-8 max-w-2xl mx-auto">
-        <div class="text-center mb-6">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-sunny-100 text-sunny-600 font-bold text-xs sm:text-sm mb-3 border border-sunny-300">
-            🌟 115學年度 永安國小四年級上學期
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-ocean-900 mb-2">第二次英語口說測驗</h2>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            一共 <strong class="text-ocean-700">18 題</strong>，按麥克風大聲唸出來就可以囉！<br>
-            每題可以唸 <strong class="text-ocean-700">3 次</strong>，系統會自動取最好的一次。
-          </p>
-        </div>
-
-        <!-- 學生資料輸入 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-          <div>
-            <label for="input-class" class="block text-sm font-bold text-ocean-900 mb-1.5">班級</label>
-            <input id="input-class" type="text" placeholder="例如：401" maxlength="10"
-              class="w-full px-4 py-3 rounded-2xl border-2 border-ocean-100 focus:border-ocean-500 focus:ring-4 focus:ring-ocean-100 outline-none font-bold text-ocean-900 transition" />
-          </div>
-          <div>
-            <label for="input-seat" class="block text-sm font-bold text-ocean-900 mb-1.5">座號</label>
-            <input id="input-seat" type="number" min="1" max="50" placeholder="例如：1"
-              class="w-full px-4 py-3 rounded-2xl border-2 border-ocean-100 focus:border-ocean-500 focus:ring-4 focus:ring-ocean-100 outline-none font-bold text-ocean-900 transition" />
-          </div>
-          <div>
-            <label for="input-name" class="block text-sm font-bold text-ocean-900 mb-1.5">姓名</label>
-            <input id="input-name" type="text" placeholder="你的名字" maxlength="20"
-              class="w-full px-4 py-3 rounded-2xl border-2 border-ocean-100 focus:border-ocean-500 focus:ring-4 focus:ring-ocean-100 outline-none font-bold text-ocean-900 transition" />
-          </div>
-        </div>
-
-        <!-- 收音靈敏度設定 -->
-        <div class="bg-ocean-50 rounded-2xl p-4 border border-ocean-100 mb-5">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-            <span class="text-sm font-bold text-ocean-900">🎚️ 收音靈敏度模式</span>
-            <div class="flex gap-2">
-              <button type="button" id="btn-mode-normal" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-ocean-600 text-white border-ocean-600">
-                🎯 正常收音
-              </button>
-              <button type="button" id="btn-mode-high" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-ocean-700 border-ocean-200 hover:bg-ocean-100">
-                🔊 高靈敏度（小聲學生）
-              </button>
-            </div>
-          </div>
-
-          <!-- 試麥克風 -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <button type="button" id="btn-test-mic"
-              class="px-4 py-2.5 rounded-xl bg-white hover:bg-sunny-100 text-ocean-800 border-2 border-ocean-200 font-bold text-sm transition flex items-center justify-center gap-2 shrink-0">
-              <span>🎙️</span><span>先試麥克風</span>
-            </button>
-            <div class="flex-1">
-              <div class="w-full h-3.5 bg-ocean-100 rounded-full overflow-hidden border border-ocean-200">
-                <div id="test-volume-bar" class="h-full bg-gradient-to-r from-emerald-400 via-sunny-400 to-rose-500 w-0 transition-all duration-75"></div>
-              </div>
-              <p id="test-mic-status" class="text-xs text-ocean-700 mt-1.5 font-medium">
-                換手機或平板時，請先按「先試麥克風」確認這台裝置聽得到。
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <p id="login-error" class="hidden text-center text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl py-2.5 px-4 mb-4"></p>
-
-        <button type="button" id="btn-start-quiz"
-          class="w-full py-4 rounded-2xl bg-gradient-to-r from-ocean-600 to-ocean-500 hover:from-ocean-700 hover:to-ocean-600 text-white font-black text-lg shadow-lg shadow-ocean-200 transition transform active:scale-[0.99]">
-          🚀 開始抽題作答（共 18 題）
-        </button>
-
-        <!-- 測驗說明卡片 -->
-        <div class="grid grid-cols-3 gap-2.5 mt-6 text-center">
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
-            <div class="text-xs font-bold text-ocean-600">Part 1 發音</div>
-            <div class="text-lg font-black text-ocean-900">6 題</div>
-            <div class="text-[11px] text-slate-500">v f g c s z 各1</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
-            <div class="text-xs font-bold text-ocean-600">Part 2 單字</div>
-            <div class="text-lg font-black text-ocean-900">10 題</div>
-            <div class="text-[11px] text-slate-500">L3 房間 + L4 寵物</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
-            <div class="text-xs font-bold text-ocean-600">Part 3 句子</div>
-            <div class="text-lg font-black text-ocean-900">2 題</div>
-            <div class="text-[11px] text-slate-500">Where / Do you have</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 視圖 2：測驗作答區 ==================== -->
-    <section id="view-quiz" class="hidden fade-in">
-      <!-- 頂部進度資訊 -->
-      <div class="bg-white rounded-2xl shadow-md border border-ocean-100 p-4 mb-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2">
-            <span id="quiz-student-badge" class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold"></span>
-            <span id="quiz-part-badge" class="px-3 py-1 rounded-full bg-sunny-100 text-sunny-600 text-xs font-bold border border-sunny-300"></span>
-          </div>
-          <div class="text-sm font-black text-ocean-900">
-            第 <span id="quiz-q-num">1</span> / 18 題
-          </div>
-        </div>
-        <div class="w-full h-3 bg-ocean-100 rounded-full overflow-hidden">
-          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-ocean-500 to-sunny-400 transition-all duration-300" style="width: 5.5%;"></div>
-        </div>
-      </div>
-
-      <!-- 題目主卡片 -->
-      <div class="bg-white rounded-3xl shadow-xl border border-ocean-100 p-6 sm:p-8 text-center">
-        <p id="quiz-instruction" class="text-sm sm:text-base font-bold text-ocean-700 mb-4"></p>
-
-        <!-- 圖片/圖示顯示區 -->
-        <div id="quiz-visual" class="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-3xl bg-ocean-50 border-2 border-ocean-100 flex flex-col items-center justify-center mb-4 p-3 shadow-inner">
-          <span id="quiz-emoji" class="text-6xl sm:text-7xl select-none"></span>
-          <span id="quiz-visual-label" class="text-xs font-bold text-ocean-600 mt-2"></span>
-        </div>
-
-        <!-- 題目文字 -->
-        <div id="quiz-prompt-text" class="text-3xl sm:text-4xl font-black text-ocean-900 tracking-wide mb-2"></div>
-        <p id="quiz-hint-text" class="text-sm text-slate-500 font-medium mb-4"></p>
-
-        <!-- 聽示範發音按鈕 -->
-        <div class="flex justify-center mb-6">
-          <button type="button" id="btn-play-sample"
-            class="px-4 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-700 border border-ocean-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-            <span>🔊</span><span>聽示範發音</span>
-          </button>
-        </div>
-
-        <!-- 錄音控制區 -->
-        <div class="flex flex-col items-center gap-3 mb-5">
-          <div class="relative inline-flex items-center justify-center">
-            <button type="button" id="btn-record"
-              class="relative w-24 h-24 rounded-full bg-gradient-to-br from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white shadow-xl shadow-rose-200 flex flex-col items-center justify-center transition transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
-              <span class="text-3xl">🎤</span>
-              <span id="btn-record-label" class="text-[11px] font-bold mt-0.5">按我開始</span>
-            </button>
-          </div>
-
-          <button type="button" id="btn-stop-record" class="hidden px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold shadow transition">
-            ⏹️ 說完了，停止錄音
-          </button>
-
-          <!-- 即時音量條 -->
-          <div class="w-full max-w-xs">
-            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-              <div id="quiz-volume-bar" class="h-full bg-gradient-to-r from-emerald-400 via-sunny-400 to-rose-500 w-0 transition-all duration-75"></div>
-            </div>
-            <p id="quiz-rec-status" class="text-xs sm:text-sm font-bold text-ocean-700 mt-2 min-h-[1.25rem]">
-              按麥克風後，大聲唸出來！
-            </p>
-            <p id="quiz-interim-text" class="text-xs text-slate-500 italic mt-1 min-h-[1rem]"></p>
-          </div>
-        </div>
-
-        <!-- 3 次作答紀錄 -->
-        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 max-w-md mx-auto mb-6">
-          <div class="text-xs font-bold text-slate-600 mb-2.5 flex items-center justify-between">
-            <span>本題作答紀錄（最多 3 次，取最高分）</span>
-            <span id="quiz-best-score" class="text-ocean-700 font-black">最高：--</span>
-          </div>
-          <div id="quiz-attempts-list" class="grid grid-cols-3 gap-2"></div>
-        </div>
-
-        <!-- 導覽按鈕 -->
-        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-          <button type="button" id="btn-prev-q"
-            class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
-            ← 上一題
-          </button>
-          <button type="button" id="btn-next-q"
-            class="px-6 py-3 rounded-2xl bg-gradient-to-r from-ocean-600 to-ocean-500 hover:from-ocean-700 hover:to-ocean-600 text-white font-black text-sm sm:text-base shadow-md transition">
-            下一題 →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 視圖 3：測驗完成結果 ==================== -->
-    <section id="view-result" class="hidden fade-in">
-      <div class="bg-white rounded-3xl shadow-xl border border-ocean-100 p-6 sm:p-8 max-w-2xl mx-auto text-center">
-        <div class="text-6xl mb-3">🎉</div>
-        <h2 class="text-2xl sm:text-3xl font-black text-ocean-900 mb-1">測驗完成！太棒了！</h2>
-        <p id="result-student-info" class="text-slate-600 font-medium mb-6"></p>
-
-        <div class="bg-gradient-to-br from-ocean-600 to-ocean-800 text-white rounded-3xl p-6 mb-6 shadow-lg">
-          <div class="text-sm font-bold text-ocean-100 mb-1">你的總分（滿分 20 分）</div>
-          <div class="text-5xl sm:text-6xl font-black tracking-tight">
-            <span id="result-total-score">0</span>
-            <span class="text-2xl text-ocean-200 font-bold">/ 20</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/20 text-xs sm:text-sm">
-            <div>
-              <div class="text-ocean-200">Part 1 發音</div>
-              <div class="font-black text-lg"><span id="result-p1">0</span> / 6</div>
-            </div>
-            <div>
-              <div class="text-ocean-200">Part 2 單字</div>
-              <div class="font-black text-lg"><span id="result-p2">0</span> / 10</div>
-            </div>
-            <div>
-              <div class="text-ocean-200">Part 3 句子</div>
-              <div class="font-black text-lg"><span id="result-p3">0</span> / 4</div>
-            </div>
-          </div>
-        </div>
-
-        <p id="result-save-status" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-4 mb-5">
-          ✅ 成績已自動儲存至教師後台！
-        </p>
-
-        <!-- 作答明細 -->
-        <div class="text-left mb-6">
-          <h3 class="text-sm font-black text-ocean-900 mb-2.5">📋 各題得分明細</h3>
-          <div id="result-breakdown" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-        </div>
-
-        <button type="button" id="btn-back-home"
-          class="w-full py-3.5 rounded-2xl bg-sunny-400 hover:bg-sunny-500 text-ocean-900 font-black text-base shadow transition">
-          🏠 回到首頁（換下一位同學）
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 視圖 4：教師後台登入 ==================== -->
-    <section id="view-admin-login" class="hidden fade-in">
-      <div class="bg-white rounded-3xl shadow-xl border border-ocean-100 p-6 sm:p-8 max-w-md mx-auto text-center">
-        <div class="w-16 h-16 rounded-2xl bg-ocean-100 text-ocean-700 flex items-center justify-center text-3xl mx-auto mb-4">
-          🔐
-        </div>
-        <h2 class="text-2xl font-black text-ocean-900 mb-1">教師後台登入</h2>
-        <p class="text-xs text-slate-500 mb-6">預設密碼：<code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">yongan123</code></p>
-        <input id="input-admin-pwd" type="password" placeholder="請輸入教師密碼"
-          class="w-full px-4 py-3 rounded-2xl border-2 border-ocean-100 focus:border-ocean-500 outline-none font-bold text-center mb-3" />
-        <p id="admin-login-error" class="hidden text-xs font-bold text-rose-600 mb-3"></p>
-        <div class="flex gap-2">
-          <button type="button" id="btn-admin-cancel" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-            返回
-          </button>
-          <button type="button" id="btn-admin-submit" class="flex-1 py-3 rounded-2xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm">
-            登入後台
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 視圖 5：教師後台成績管理 ==================== -->
-    <section id="view-admin-dashboard" class="hidden fade-in">
-      <div class="bg-white rounded-3xl shadow-xl border border-ocean-100 p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-ocean-900">📊 學生成績管理後台</h2>
-            <p class="text-xs text-slate-500">共 <span id="admin-total-count" class="font-bold text-ocean-700">0</span> 筆測驗紀錄（儲存於本機瀏覽器 localStorage）</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-              📥 匯出 CSV
-            </button>
-            <button type="button" id="btn-clear-records" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
-              🗑️ 清空全部
-            </button>
-            <button type="button" id="btn-admin-logout" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              登出
-            </button>
-          </div>
-        </div>
-
-        <!-- 篩選列 -->
-        <div class="flex flex-col sm:flex-row gap-3 mb-4">
-          <select id="admin-filter-class" class="px-3.5 py-2.5 rounded-xl border border-ocean-200 text-sm font-bold text-ocean-900 bg-ocean-50">
-            <option value="ALL">全部班級</option>
-          </select>
-          <input id="admin-search" type="text" placeholder="搜尋姓名或座號..."
-            class="flex-1 px-4 py-2.5 rounded-xl border border-ocean-200 text-sm font-medium outline-none focus:border-ocean-500" />
-        </div>
-
-        <!-- 成績表格 -->
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-ocean-50 text-ocean-900 border-b border-ocean-100 text-xs">
-                <th class="py-3 px-3 font-black">班級</th>
-                <th class="py-3 px-3 font-black">座號</th>
-                <th class="py-3 px-3 font-black">姓名</th>
-                <th class="py-3 px-3 font-black text-center">P1 (6)</th>
-                <th class="py-3 px-3 font-black text-center">P2 (10)</th>
-                <th class="py-3 px-3 font-black text-center">P3 (4)</th>
-                <th class="py-3 px-3 font-black text-center">總分 (20)</th>
-                <th class="py-3 px-3 font-black">完成時間</th>
-                <th class="py-3 px-3 font-black text-right">操作</th>
-              </tr>
-            </thead>
-            <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-        <p id="admin-empty-hint" class="hidden text-center text-sm text-slate-400 py-8 font-medium">目前尚無符合條件的測驗紀錄。</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 明細彈窗 Modal -->
-  <div id="modal-detail" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 bg-ocean-50 border-b border-ocean-100 flex items-center justify-between">
-        <h3 id="modal-detail-title" class="font-black text-ocean-900">作答明細</h3>
-        <button type="button" id="btn-close-modal" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-600 font-bold">✕</button>
-      </div>
-      <div id="modal-detail-body" class="p-6 overflow-y-auto space-y-2"></div>
-    </div>
-  </div>
-
-  <!-- 確認刪除彈窗（不使用 confirm()） -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center">
-      <div class="text-4xl mb-2">⚠️</div>
-      <h3 class="text-lg font-black text-slate-900 mb-2">確定要清空全部紀錄嗎？</h3>
-      <p class="text-xs text-slate-500 mb-5">此操作無法復原，建議先匯出 CSV 備份。</p>
-      <div class="flex gap-2">
-        <button type="button" id="btn-confirm-cancel" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">取消</button>
-        <button type="button" id="btn-confirm-yes" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">確定清空</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================================
-    // 題庫資料定義（依據 115 學年度永安國小四年級上學期第 2 次口說測驗）
-    // =========================================================================
-    const PHONICS_BANK = {
-      f: [
-        { word: 'fan', emoji: '🪭', zh: '電風扇' },
-        { word: 'fox', emoji: '🦊', zh: '狐狸' },
-        { word: 'fat', emoji: '🍔', zh: '胖的' },
-        { word: 'fest', emoji: '🎉', zh: '慶典' },
-      ],
-      v: [
-        { word: 'vat', emoji: '🛢️', zh: '大桶' },
-        { word: 'van', emoji: '🚐', zh: '廂型車' },
-        { word: 'vest', emoji: '🦺', zh: '背心' },
-        { word: 'vet', emoji: '👨‍⚕️', zh: '獸醫' },
-      ],
-      g: [
-        { word: 'gum', emoji: '🍬', zh: '口香糖' },
-        { word: 'gas', emoji: '⛽', zh: '瓦斯/汽油' },
-        { word: 'gut', emoji: '🫀', zh: '腸道' },
-        { word: 'gap', emoji: '↔️', zh: '間隙' },
-      ],
-      c: [
-        { word: 'cap', emoji: '🧢', zh: '鴨舌帽' },
-        { word: 'cat', emoji: '🐱', zh: '貓咪' },
-        { word: 'cop', emoji: '👮', zh: '警察' },
-        { word: 'cut', emoji: '✂️', zh: '剪' },
-      ],
-      z: [
-        { word: 'zit', emoji: '🔴', zh: '疹子/痘痘' },
-        { word: 'zag', emoji: '〰️', zh: '急彎' },
-        { word: 'Zack', emoji: '👦', zh: 'Zack' },
-        { word: 'zip', emoji: '🤐', zh: '拉鍊' },
-      ],
-      s: [
-        { word: 'sit', emoji: '🪑', zh: '坐' },
-        { word: 'sun', emoji: '☀️', zh: '太陽' },
-        { word: 'sack', emoji: '🛍️', zh: '麻布袋' },
-        { word: 'sip', emoji: '🥤', zh: '啜飲' },
-      ],
-    };
-
-    const VOCAB_BANK = [
-      // Lesson 3 居家房間
-      { word: 'dining room', emoji: '🍽️', zh: '飯廳', lesson: 'L3 房間' },
-      { word: 'bathroom', emoji: '🛁', zh: '浴室', lesson: 'L3 房間' },
-      { word: 'bedroom', emoji: '🛏️', zh: '臥室', lesson: 'L3 房間' },
-      { word: 'kitchen', emoji: '🍳', zh: '廚房', lesson: 'L3 房間' },
-      { word: 'living room', emoji: '🛋️', zh: '客廳', lesson: 'L3 房間' },
-      // Lesson 4 家中寵物
-      { word: 'bird', emoji: '🐦', zh: '小鳥', lesson: 'L4 寵物' },
-      { word: 'rabbit', emoji: '🐰', zh: '兔子', lesson: 'L4 寵物' },
-      { word: 'dog', emoji: '🐶', zh: '小狗', lesson: 'L4 寵物' },
-      { word: 'fish', emoji: '🐟', zh: '魚', lesson: 'L4 寵物' },
-      { word: 'cat', emoji: '🐱', zh: '貓咪', lesson: 'L4 寵物' },
-      { word: 'turtle', emoji: '🐢', zh: '烏龜', lesson: 'L4 寵物' },
-    ];
-
-    const WHERE_SENTENCES = [
-      { prompt: "Where's she?", answer: "She's in the bedroom", emoji: '👧🛏️', zh: '她在臥室裡' },
-      { prompt: "Where's he?", answer: "He's in the bathroom", emoji: '👦🛁', zh: '他在浴室裡' },
-      { prompt: "Where's she?", answer: "She's in the living room", emoji: '👧🛋️', zh: '她在客廳裡' },
-      { prompt: "Where's Jack?", answer: "He's in the kitchen", emoji: '👦🍳', zh: '他在廚房裡' },
-      { prompt: "Where's she?", answer: "She's in the dining room", emoji: '👧🍽️', zh: '她在飯廳裡' },
-    ];
-
-    const PET_SENTENCES = [
-      { prompt: 'Do you have a bird?', answer: 'Yes, I do', alt: 'No, I do not', emoji: '🐦', zh: '肯定或否定回答皆可' },
-      { prompt: 'Do you have a rabbit?', answer: 'Yes, I do', alt: 'No, I do not', emoji: '🐰', zh: '肯定或否定回答皆可' },
-      { prompt: 'Do you have a dog?', answer: 'Yes, I do', alt: 'No, I do not', emoji: '🐶', zh: '肯定或否定回答皆可' },
-      { prompt: 'Do you have a fish?', answer: 'Yes, I do', alt: 'No, I do not', emoji: '🐟', zh: '肯定或否定回答皆可' },
-      { prompt: 'Do you have a cat?', answer: 'Yes, I do', alt: 'No, I do not', emoji: '🐱', zh: '肯定或否定回答皆可' },
-      { prompt: 'Do you have a turtle?', answer: 'Yes, I do', alt: 'No, I do not', emoji: '🐢', zh: '肯定或否定回答皆可' },
-    ];
-
-    const STORAGE_KEY = 'yongan_oral_115_records';
-    const ADMIN_PWD = 'yongan123';
-
-    // 全域狀態
-    const state = {
-      student: { className: '', seat: '', name: '' },
-      sensitivity: 'normal', // 'normal' | 'high'
-      questions: [],
-      currentIndex: 0,
-      isRecording: false,
-      stopRequested: false,
-      recognition: null,
-      audioContext: null,
-      analyser: null,
-      micStream: null,
-      rafId: null,
-      testActive: false,
-    };
-
-    // 工具函數
-    const $ = (id) => document.getElementById(id);
-    const shuffle = (arr) => {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-
-    function showView(viewId) {
-      ['view-login', 'view-quiz', 'view-result', 'view-admin-login', 'view-admin-dashboard'].forEach(id => {
-        $(id).classList.toggle('hidden', id !== viewId);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 產生 18 題隨機試題
-    function generateQuestions() {
-      const qs = [];
-      // Part 1: v, f, g, c, s, z 各 1 題 (每題 1 分，共 6 分)
-      ['v', 'f', 'g', 'c', 's', 'z'].forEach(letter => {
-        const pool = PHONICS_BANK[letter];
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        qs.push({
-          part: 1,
-          partLabel: 'Part 1 發音',
-          instruction: `請大聲唸出發音代表單字（${letter}）：`,
-          prompt: pick.word,
-          target: pick.word,
-          hint: `中文提示：${pick.zh}`,
-          emoji: pick.displayEmoji || pick.emoji,
-          visualLabel: `發音字母：${letter.toUpperCase()}`,
-          maxScore: 1,
-          attempts: [],
-        });
-      });
-
-      // Part 2: L3 房間 + L4 寵物 隨機 10 題 (每題 1 分，共 10 分)
-      const pickedVocab = shuffle(VOCAB_BANK).slice(0, 10);
-      pickedVocab.forEach(item => {
-        qs.push({
-          part: 2,
-          partLabel: 'Part 2 單字',
-          instruction: `請看圖大聲唸出這個英文單字：`,
-          prompt: item.word,
-          target: item.word,
-          hint: `提示：${item.lesson}（${item.zh}）`,
-          emoji: item.emoji,
-          visualLabel: item.lesson,
-          maxScore: 1,
-          attempts: [],
-        });
-      });
-
-      // Part 3: Where...? 1 題 + Do you have a ...? 1 題 (每題 2 分，共 4 分)
-      const wPick = WHERE_SENTENCES[Math.floor(Math.random() * WHERE_SENTENCES.length)];
-      qs.push({
-        part: 3,
-        partLabel: 'Part 3 句子',
-        instruction: `請看圖回答問題：${wPick.prompt}`,
-        prompt: wPick.answer,
-        target: wPick.answer,
-        hint: `中文提示：${wPick.zh}（可唸完整句）`,
-        emoji: wPick.emoji,
-        visualLabel: '看圖回答 Where...?',
-        maxScore: 2,
-        attempts: [],
-      });
-
-      const pPick = PET_SENTENCES[Math.floor(Math.random() * PET_SENTENCES.length)];
-      qs.push({
-        part: 3,
-        partLabel: 'Part 3 句子',
-        instruction: `請回答問題：${pPick.prompt}`,
-        prompt: `${pPick.answer}. / No, I don't.`,
-        target: pPick.answer,
-        altTarget: pPick.alt,
-        hint: `提示：${pPick.zh}`,
-        emoji: pPick.emoji,
-        visualLabel: '回答 Do you have a...?',
-        maxScore: 2,
-        attempts: [],
-      });
-
-      return qs;
-    }
-
-    // 文字正規化與縮寫展開（提升辨識容錯率）
-    function normalizeText(str) {
-      return (str || '')
-        .toLowerCase()
-        .replace(/['’]/g, "'")
-        .replace(/\bhe's\b/g, 'he is')
-        .replace(/\bshe's\b/g, 'she is')
-        .replace(/\bwhere's\b/g, 'where is')
-        .replace(/\bdon't\b/g, 'do not')
-        .replace(/[^a-z\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function levenshtein(a, b) {
-      const m = a.length, n = b.length;
-      if (!m) return n;
-      if (!n) return m;
-      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-        }
-      }
-      return dp[m][n];
-    }
-
-    function similarity(a, b) {
-      const na = normalizeText(a);
-      const nb = normalizeText(b);
-      if (!na || !nb) return 0;
-      if (na === nb || na.includes(nb) || nb.includes(na)) return 1;
-      const maxLen = Math.max(na.length, nb.length);
-      return 1 - levenshtein(na, nb) / maxLen;
-    }
-
-    function scoreAttempt(transcripts, q) {
-      const targets = [q.target];
-      if (q.altTarget) targets.push(q.altTarget);
-      let bestSim = 0;
-      let bestHeard = transcripts[0] || '';
-
-      for (const raw of transcripts) {
-        for (const t of targets) {
-          const s = similarity(raw, t);
-          if (s > bestSim) {
-            bestSim = s;
-            bestHeard = raw;
-          }
-        }
-      }
-
-      const passThreshold = state.sensitivity === 'high' ? 0.55 : 0.68;
-      const halfThreshold = state.sensitivity === 'high' ? 0.35 : 0.45;
-
-      let score = 0;
-      if (q.maxScore === 1) {
-        score = bestSim >= passThreshold ? 1 : 0;
-      } else {
-        if (bestSim >= passThreshold) score = 2;
-        else if (bestSim >= halfThreshold) score = 1;
-        else score = 0;
-      }
-      return { heard: bestHeard, score, sim: Math.round(bestSim * 100) };
-    }
-
-    // 音量條啟動/停止
-    async function startVolumeMeter(barEl) {
-      stopVolumeMeter();
-      try {
-        const constraints = {
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: state.sensitivity !== 'high',
-            autoGainControl: true,
-          }
-        };
-        const stream = await navigator.mediaDevices.getUserMedia(constraints);
-        state.micStream = stream;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        state.audioContext = new AudioCtx();
-        const source = state.audioContext.createMediaStreamSource(stream);
-        state.analyser = state.audioContext.createAnalyser();
-        state.analyser.fftSize = 256;
-        source.connect(state.analyser);
-
-        const data = new Uint8Array(state.analyser.frequencyBinCount);
-        const gain = state.sensitivity === 'high' ? 2.4 : 1.5;
-
-        const tick = () => {
-          if (!state.analyser) return;
-          state.analyser.getByteFrequencyData(data);
-          let sum = 0;
-          for (let i = 0; i < data.length; i++) sum += data[i];
-          const avg = sum / data.length;
-          const pct = Math.min(100, Math.round(avg * gain));
-          barEl.style.width = `${pct}%`;
-          state.rafId = requestAnimationFrame(tick);
-        };
-        tick();
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    function stopVolumeMeter() {
-      if (state.rafId) {
-        cancelAnimationFrame(state.rafId);
-        state.rafId = null;
-      }
-      if (state.audioContext) {
-        try { state.audioContext.close(); } catch (e) {}
-        state.audioContext = null;
-      }
-      if (state.micStream) {
-        state.micStream.getTracks().forEach(t => t.stop());
-        state.micStream = null;
-      }
-      state.analyser = null;
-      const tb = $('test-volume-bar');
-      const qb = $('quiz-volume-bar');
-      if (tb) tb.style.width = '0%';
-      if (qb) qb.style.width = '0%';
-    }
-
-    // 靈敏度切換
-    function setSensitivity(mode) {
-      state.sensitivity = mode;
-      const normalBtn = $('btn-mode-normal');
-      const highBtn = $('btn-mode-high');
-      if (mode === 'normal') {
-        normalBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-ocean-600 text-white border-ocean-600';
-        highBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-ocean-700 border-ocean-200 hover:bg-ocean-100';
-      } else {
-        highBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-ocean-600 text-white border-ocean-600';
-        normalBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white text-ocean-700 border-ocean-200 hover:bg-ocean-100';
-      }
-    }
-
-    $('btn-mode-normal').addEventListener('click', () => setSensitivity('normal'));
-    $('btn-mode-high').addEventListener('click', () => setSensitivity('high'));
-
-    // 試麥克風
-    $('btn-test-mic').addEventListener('click', async () => {
-      const statusEl = $('test-mic-status');
-      if (state.testActive) {
-        state.testActive = false;
-        stopVolumeMeter();
-        $('btn-test-mic').innerHTML = '<span>🎙️</span><span>先試麥克風</span>';
-        statusEl.textContent = '已停止測試。若剛剛有看到顏色跳動，就可以開始測驗囉！';
-        return;
-      }
-      const ok = await startVolumeMeter($('test-volume-bar'));
-      if (ok) {
-        state.testActive = true;
-        $('btn-test-mic').innerHTML = '<span>⏹️</span><span>停止測試</span>';
-        statusEl.textContent = '✅ 麥克風正常！請對著裝置說 "Hello" 看看音量條有沒有跳動。';
-      } else {
-        statusEl.textContent = '❌ 無法存取麥克風，請確認瀏覽器已允許麥克風權限。';
-      }
+function loadQuestions(){
+  try{var raw=localStorage.getItem(Q_KEY);if(raw){var parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.length)return parsed;}}catch(e){}
+  return EMBEDDED_QUESTIONS.slice();
+}
+function saveQuestions(qs){localStorage.setItem(Q_KEY,JSON.stringify(qs));}
+function loadResults(){try{var raw=localStorage.getItem(R_KEY);if(raw){var p=JSON.parse(raw);if(Array.isArray(p))return p;}}catch(e){}return[];}
+function saveResults(rs){localStorage.setItem(R_KEY,JSON.stringify(rs));}
+function adminPasswordHash(){return localStorage.getItem(PW_KEY)||DEFAULT_PASSWORD_HASH;}
+function hashPassword(pw){
+  if(window.crypto&&crypto.subtle){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw)).then(function(buf){
+      return "sha256:"+Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
     });
+  }
+  var h=0x811c9dc5;for(var i=0;i<pw.length;i++){h^=pw.charCodeAt(i);h=Math.imul(h,0x01000193);}
+  return Promise.resolve("fnv:"+(h>>>0).toString(16));
+}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function speak(text,slow){
+  if(!("speechSynthesis" in window)){alert("這個瀏覽器不支援語音播放，請換 Chrome 或 Edge 再試。");return;}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=slow?0.6:0.85;
+  var voices=speechSynthesis.getVoices();
+  var en=null;for(var i=0;i<voices.length;i++){if(voices[i].lang==="en-US"){en=voices[i];break;}}
+  if(!en){for(var k=0;k<voices.length;k++){if(voices[k].lang.indexOf("en")===0){en=voices[k];break;}}}
+  if(en)u.voice=en;
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+function download(filename,content,type){
+  var blob=new Blob([content],{type:type});var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},500);
+}
+function app(){return document.getElementById("app");}
 
-    // 開始測驗
-    $('btn-start-quiz').addEventListener('click', () => {
-      const className = $('input-class').value.trim();
-      const seat = $('input-seat').value.trim();
-      const name = $('input-name').value.trim();
-      const errEl = $('login-error');
-
-      if (!className || !seat || !name) {
-        errEl.textContent = '請完整填寫班級、座號與姓名喔！';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-
-      state.testActive = false;
-      stopVolumeMeter();
-
-      state.student = { className, seat, name };
-      state.questions = generateQuestions();
-      state.currentIndex = 0;
-
-      $('quiz-student-badge').textContent = `${className} 班・${seat} 號・${name}`;
-      showView('view-quiz');
-      renderQuestion();
-    });
-
-    // 渲染單題
-    function renderQuestion() {
-      // 切換題目時，確保上一題的語音辨識與計時器已完全停止
-      if (state.recognition) {
-        state.stopRequested = true;
-        try {
-          state.recognition.onend = null;
-          state.recognition.onerror = null;
-          state.recognition.stop();
-        } catch (e) {}
-        state.recognition = null;
-      }
-      cleanupRecordingUI();
-
-      const q = state.questions[state.currentIndex];
-      $('quiz-part-badge').textContent = q.partLabel;
-      $('quiz-q-num').textContent = state.currentIndex + 1;
-      $('quiz-progress-bar').style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
-      $('quiz-instruction').textContent = q.instruction;
-      $('quiz-emoji').textContent = q.emoji;
-      $('quiz-visual-label').textContent = q.visualLabel;
-      $('quiz-prompt-text').textContent = q.prompt;
-      $('quiz-hint-text').textContent = q.hint;
-
-      $('btn-prev-q').disabled = state.currentIndex === 0;
-      $('btn-next-q').textContent = state.currentIndex === state.questions.length - 1 ? '🏁 完成並送出' : '下一題 →';
-
-      const canRecord = q.attempts.length < 3;
-      $('btn-record').disabled = !canRecord;
-      $('btn-record-label').textContent = canRecord ? '按我開始' : '已唸 3 次';
-      $('quiz-rec-status').textContent = canRecord ? '按麥克風後，大聲唸出來！' : '本題 3 次機會已用完，請按「下一題」。';
-      $('quiz-interim-text').textContent = '';
-
-      renderAttempts();
+function renderHome(){
+  state.view="home";stopSpeak();stopRecognition();
+  var partCards=[
+    {title:"Part 1 發音",desc:"v、f、g、c、s、z 六個發音各抽 1 個單字朗讀",count:"6 題",color:"#ff7a59",mark:"音"},
+    {title:"Part 2 單字",desc:"Lesson 3 房間＋Lesson 4 寵物，隨機抽 10 個朗讀",count:"10 題",color:"#2ec4a6",mark:"字"},
+    {title:"Part 3 句子",desc:"看圖回答 Where…? 和 Do you have a …? 各 1 題",count:"2 題",color:"#5b8e7d",mark:"句"}
+  ].map(function(item){
+    return '<div class="cat"><span class="dot" style="background:'+item.color+'">'+item.mark+'</span>'
+      +'<span class="name">'+item.title+' <span style="color:var(--accent);font-size:15px">'+item.count+'</span></span>'
+      +'<span class="sub">'+esc(item.desc)+'</span></div>';
+  }).join("");
+  var micHtml='<section class="card" style="text-align:center;padding:22px">'
+    +'<p style="font-weight:900;margin:0">換手機或平板時，先確認這台裝置聽得到</p>'
+    +'<button type="button" class="small accent" style="padding:15px 30px;font-size:19px;margin-top:12px" '
+    +(state.micPhase==="listening"?"disabled ":"")+'onclick="testMic()">🎤 '
+    +(state.micPhase==="listening"?"正在聽…請大聲唸 hello":"先試麥克風")+'</button>'
+    +(state.micPhase==="listening"&&state.micHeard?'<p class="heard">聽到：'+esc(state.micHeard)+'</p>':"")
+    +(state.micPhase==="ok"?'<p style="color:var(--seafoam);font-weight:900;font-size:18px">✓ '+esc(state.micMessage)
+      +(state.micHeard?'<span style="display:block;color:var(--dim);font-size:15px">你唸的是：'+esc(state.micHeard)+'</span>':"")+'</p>':"")
+    +(state.micPhase==="error"?'<p class="error">'+esc(state.micMessage)+'</p>':"")
+    +(!recognitionCtor()&&state.micPhase==="idle"?'<p class="error">這個瀏覽器不支援語音辨識，請換 Chrome 或 Edge 開啟。</p>':"")
+    +'</section>';
+  app().innerHTML =
+    '<div class="topbar"><button type="button" class="ghost" onclick="openAdmin()">老師後台</button></div>'
+    +'<header class="hero"><div class="badge">說</div><h1>口說大挑戰</h1>'
+    +'<p class="subtitle">115學年度永安國小四年級上學期第2次口說測驗</p>'
+    +'<p class="intro">一共 18 題，隨機抽題，每位同學的題目都不一樣！按麥克風大聲唸出來就可以囉，每題可以唸 3 次，取最好的一次。</p></header>'
+    +'<h2>口試內容</h2><div class="grid parts">'+partCards+'</div>'
+    +'<h2>先告訴老師你是誰</h2>'
+    +'<div class="fieldrow"><div><label class="f" for="className" style="margin-top:0">班級</label>'
+    +'<input type="text" id="className" maxlength="10" inputmode="numeric" placeholder="例如：401" value="'+esc(state.className)+'"></div>'
+    +'<div><label class="f" for="seatNo" style="margin-top:0">座號</label>'
+    +'<input type="text" id="seatNo" maxlength="10" inputmode="numeric" placeholder="例如：1" value="'+esc(state.seatNo)+'"></div></div>'
+    +'<label class="f" for="studentName">姓名</label>'
+    +'<input type="text" id="studentName" maxlength="30" placeholder="你的名字" value="'+esc(state.name)+'">'
+    +(state.error?'<p class="error">'+esc(state.error)+'</p>':"")
+    +'<button type="button" class="primary" onclick="startQuiz()">🎤 開始口試（18 題）</button>'
+    +micHtml
+    +'<p class="hint" style="text-align:center">請用 Chrome 或 Edge，並允許使用麥克風；辨識不到時老師可人工判定。</p>';
+}
+function syncStudentInputs(){
+  var c=document.getElementById("className");if(c)state.className=c.value;
+  var n=document.getElementById("seatNo");if(n)state.seatNo=n.value;
+  var m=document.getElementById("studentName");if(m)state.name=m.value;
+}
+var micRecognition=null,micFinal="",micErrorText="";
+function testMic(){
+  syncStudentInputs();
+  var Ctor=recognitionCtor();
+  if(!Ctor){state.micPhase="error";state.micMessage="這個瀏覽器不支援語音辨識，請換 Chrome 或 Edge 開啟再試。";renderHome();return;}
+  if(micRecognition){try{micRecognition.abort();}catch(e){}micRecognition=null;}
+  micFinal="";micErrorText="";state.micHeard="";state.micMessage="";
+  var rec=new Ctor();
+  rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onresult=function(event){
+    var interimText="";
+    for(var i=event.resultIndex;i<event.results.length;i++){
+      var result=event.results[i];
+      var text=result[0]?result[0].transcript:"";
+      if(result.isFinal)micFinal+=text;else interimText+=text;
     }
-
-    function renderAttempts() {
-      const q = state.questions[state.currentIndex];
-      const listEl = $('quiz-attempts-list');
-      listEl.innerHTML = '';
-      let best = null;
-      q.attempts.forEach(a => {
-        if (best === null || a.score > best) best = a.score;
+    state.micHeard=(micFinal+interimText).trim();
+    if(state.micPhase==="listening")renderHome();
+  };
+  rec.onerror=function(event){
+    var code=event.error||"";
+    if(code==="aborted")return;
+    if(code==="not-allowed"||code==="service-not-allowed")micErrorText="麥克風被擋住了：請點瀏覽器網址列旁的圖示，允許這個網站使用麥克風，再試一次。";
+    else if(code==="audio-capture")micErrorText="找不到麥克風，請檢查這台裝置的麥克風，或換一台裝置。";
+    else if(code==="no-speech")micErrorText="沒有聽到聲音，請靠近麥克風，大聲唸 hello 再試一次。";
+    else if(code==="network")micErrorText="語音辨識需要網路，請檢查連線後再試一次。";
+    else micErrorText="辨識出了點問題，請再試一次。";
+  };
+  rec.onend=function(){
+    micRecognition=null;
+    var text=micFinal.trim();
+    if(text){state.micHeard=text;state.micPhase="ok";state.micMessage="聽得到！這台裝置可以開始口試囉。";}
+    else{state.micPhase="error";state.micMessage=micErrorText||"沒有聽清楚，請靠近麥克風，大聲唸 hello 再試一次。";}
+    if(state.view==="home")renderHome();
+  };
+  micRecognition=rec;
+  try{rec.start();state.micPhase="listening";renderHome();}
+  catch(e){state.micPhase="error";state.micMessage="麥克風啟動失敗，請再按一次。";renderHome();}
+}
+function normalizeWords(text){
+  var contractions={"where's":"where is","she's":"she is","he's":"he is","don't":"do not","doesn't":"does not","i'm":"i am","it's":"it is","that's":"that is","what's":"what is","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","let's":"let us"};
+  var t=String(text||"").toLowerCase().replace(/[’‘]/g,"'");
+  Object.keys(contractions).forEach(function(k){
+    t=t.replace(new RegExp("\\b"+k.replace("'","\\'")+"\\b","g"),contractions[k]);
+  });
+  return t.replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){return w.length>0;});
+}
+function wordMatches(target,heard){
+  if(target===heard)return true;
+  var aliases={zack:["zach"],mom:["mum"]};
+  return (aliases[target]||[]).indexOf(heard)>=0;
+}
+function speechMatchRatio(target,transcript){
+  var targetWords=normalizeWords(target),heardWords=normalizeWords(transcript);
+  if(!targetWords.length)return 0;
+  var pointer=0,matched=0;
+  targetWords.forEach(function(word){
+    for(var i=pointer;i<heardWords.length;i++){
+      if(wordMatches(word,heardWords[i])){matched++;pointer=i+1;break;}
+    }
+  });
+  return matched/targetWords.length;
+}
+function isSpeechCorrect(target,transcript){
+  var targetWords=normalizeWords(target);
+  if(!targetWords.length)return false;
+  var ratio=speechMatchRatio(target,transcript);
+  return targetWords.length<=2?ratio===1:ratio>=0.75;
+}
+function matchedWordFlags(target,transcript){
+  var heardWords=normalizeWords(transcript),pointer=0;
+  return target.split(/\s+/).map(function(token){
+    var words=normalizeWords(token);
+    if(!words.length)return false;
+    var all=true;
+    words.forEach(function(word){
+      var found=-1;
+      for(var i=pointer;i<heardWords.length;i++){if(wordMatches(word,heardWords[i])){found=i;break;}}
+      if(found>=0)pointer=found+1;else all=false;
+    });
+    return all;
+  });
+}
+function speakingInstruction(q){
+  if(q.part===1)return "大聲唸出這個單字，注意開頭和結尾的聲音！";
+  if(q.part===3)return "看圖回答問題，唸出完整的句子！";
+  if(q.category==="rooms")return "大聲唸出這個房間的英文！";
+  if(q.category==="pets")return "大聲唸出這種寵物的英文！";
+  return "大聲唸出下面的英文！";
+}
+function meaningHint(q){
+  var correct=q.options[q.correctIndex]||"";
+  if(/[一-鿿]/.test(correct))return correct;
+  var m=(q.explanation||"").match(/「([^」]+)」/);
+  return m?m[1]:"";
+}
+function recognitionCtor(){return window.SpeechRecognition||window.webkitSpeechRecognition||null;}
+var recognition=null,finalTranscript="",recogErrorText="";
+function splitDialogue(spokenText){
+  var m=String(spokenText||"").match(/^(.+?\?)\s*(.+)$/);
+  if(!m)return{prompt:"",answer:spokenText};
+  return{prompt:m[1],answer:m[2]};
+}
+var ROOM_WORDS=["dining room","bathroom","bedroom","kitchen","living room"];
+var PET_WORDS=["bird","rabbit","dog","fish","cat","turtle"];
+function cueForSentence(spokenText){
+  var parts=splitDialogue(spokenText);
+  var lower=String(spokenText||"").toLowerCase();
+  if(parts.prompt.toLowerCase().indexOf("where")===0){
+    for(var i=0;i<ROOM_WORDS.length;i++)if(lower.indexOf(ROOM_WORDS[i])>=0)return ROOM_WORDS[i];
+    return "";
+  }
+  for(var j=0;j<PET_WORDS.length;j++){
+    if(new RegExp("\\b"+PET_WORDS[j]+"\\b").test(lower)){
+      return PET_WORDS[j]+(/^yes\b/i.test(parts.answer.trim())?"-yes":"-no");
+    }
+  }
+  return "";
+}
+function toExamQuestion(q,part){
+  var copy={category:q.category,instruction:q.instruction,spokenText:q.spokenText,options:q.options,correctIndex:q.correctIndex,explanation:q.explanation,active:q.active,part:part,promptText:"",targetText:q.spokenText,cue:""};
+  if(part===3){
+    var parts=splitDialogue(q.spokenText);
+    copy.promptText=parts.prompt;copy.targetText=parts.answer;copy.cue=cueForSentence(q.spokenText);
+  }
+  return copy;
+}
+/* 18 題隨機抽題：Part 1 六發音各 1 字、Part 2 房間＋寵物抽 10、Part 3 Where 與 Do you have 各 1。 */
+function buildExam(){
+  var active=loadQuestions().filter(function(q){return q.active!==false;});
+  var used={},usedWords={};
+  function take(pool){
+    var candidates=shuffle(pool.filter(function(q){return !used[q.spokenText+"|"+q.category];}));
+    var picked=null;
+    for(var i=0;i<candidates.length;i++){
+      if(!usedWords[candidates[i].spokenText.trim().toLowerCase()]){picked=candidates[i];break;}
+    }
+    if(!picked&&candidates.length)picked=candidates[0];
+    if(picked){used[picked.spokenText+"|"+picked.category]=true;usedWords[picked.spokenText.trim().toLowerCase()]=true;}
+    return picked;
+  }
+  var phonics=active.filter(function(q){return q.category==="phonics";});
+  var part1=[];
+  ["v","f","g","c","s","z"].forEach(function(letter){
+    var group=phonics.filter(function(q){return q.spokenText.trim().toLowerCase().indexOf(letter)===0;});
+    var picked=take(group.length?group:phonics);
+    if(picked)part1.push(toExamQuestion(picked,1));
+  });
+  var part2Pool=active.filter(function(q){return q.category==="rooms"||q.category==="pets";});
+  var part2=[];
+  while(part2.length<10){
+    var p2=take(part2Pool);
+    if(!p2)break;
+    part2.push(toExamQuestion(p2,2));
+  }
+  var sentences=active.filter(function(q){return q.category==="sentences";});
+  var wherePool=sentences.filter(function(q){return q.spokenText.trim().toLowerCase().indexOf("where")===0;});
+  var havePool=sentences.filter(function(q){return q.spokenText.trim().toLowerCase().indexOf("do you have")===0;});
+  var part3=[];
+  var wq=take(wherePool.length?wherePool:sentences);
+  if(wq)part3.push(toExamQuestion(wq,3));
+  var hq=take(havePool.length?havePool:sentences);
+  if(hq)part3.push(toExamQuestion(hq,3));
+  return part1.concat(part2).concat(part3);
+}
+function startQuiz(){
+  syncStudentInputs();
+  state.className=state.className.trim();state.seatNo=state.seatNo.trim();state.name=state.name.trim();
+  if(!state.className){state.error="請先輸入班級，例如 401。";renderHome();return;}
+  if(!state.seatNo){state.error="請先輸入座號，例如 1。";renderHome();return;}
+  if(!state.name){state.error="請先輸入你的名字。";renderHome();return;}
+  var quiz=buildExam();
+  if(quiz.length<18){
+    state.error="題庫目前只能抽出 "+quiz.length+" 題（需要 18 題），請老師到後台確認發音、房間、寵物與句子題目都有啟用。";
+    renderHome();return;
+  }
+  state.error="";state.practice=false;
+  state.quiz=quiz;
+  resetQuestionState();
+  state.index=0;state.answers=[];state.startedAt=Date.now();
+  renderQuestion();
+}
+function resetQuestionState(){
+  state.phase="ready";state.transcript="";state.interim="";state.attempts=0;
+  state.bestTranscript="";state.bestRatio=-1;
+  state.manualPass=false;state.manualAvailable=false;state.recogError="";state.showHint=false;
+}
+var CUE_EMOJI={"dining room":"🍽️",bathroom:"🛁",bedroom:"🛏️",kitchen:"🍳","living room":"🛋️",bird:"🐦",rabbit:"🐰",dog:"🐶",fish:"🐟",cat:"🐱",turtle:"🐢"};
+var PART_LABELS={1:"Part 1 發音",2:"Part 2 單字",3:"Part 3 句子"};
+var PART_SUBS={1:"v、f、g、c、s、z 各唸 1 個單字",2:"房間＋寵物單字朗讀",3:"看圖回答問題"};
+function renderQuestion(){
+  state.view="quiz";
+  var q=state.quiz[state.index];
+  var passedSoFar=state.answers.filter(function(a){return a.passed;}).length;
+  var passed=state.phase==="passed",failed=state.phase==="failed",listening=state.phase==="listening";
+  var exhausted=failed&&state.attempts>=3;
+  var canAdvance=passed||exhausted;
+  var supported=!!recognitionCtor();
+  var partIndex=state.quiz.slice(0,state.index+1).filter(function(x){return x.part===q.part;}).length;
+  var partTotal=state.quiz.filter(function(x){return x.part===q.part;}).length;
+  var hint=meaningHint(q);
+  var hintHtml="";
+  if(q.part!==3&&hint){
+    hintHtml='<p><span class="hintchip">意思：'+esc(hint)+'</span></p>';
+  }
+  var targetHtml="";
+  if(q.part===3){
+    var base=q.cue,yesNo="";
+    if(base.slice(-4)==="-yes"){yesNo="yes";base=base.slice(0,-4);}
+    else if(base.slice(-3)==="-no"){yesNo="no";base=base.slice(0,-3);}
+    var emoji=CUE_EMOJI[base]||"🖼️";
+    var badge=yesNo?'<span class="cuebadge '+(yesNo==="yes"?"yes":"no")+'">'+(yesNo==="yes"?"✓":"✕")+'</span>':"";
+    var isWhere=q.promptText.toLowerCase().indexOf("where")===0;
+    targetHtml='<p class="target long" lang="en">'+esc(q.promptText)+'</p>'
+      +'<div class="cuebox"><span class="cueemoji" role="img" aria-label="圖片提示">'+emoji+'</span>'+badge+'</div>'
+      +'<p class="hint">'+(isWhere?"看圖說出他／她在哪個房間，例如：She\'s in the …":"看圖回答：有就說 Yes, I do. 沒有就說 No, I don\'t.")+'</p>'
+      +((passed||exhausted)?'<p><span class="hintchip" lang="en">正確回答：'+esc(q.targetText)+'</span></p>':"");
+  }else{
+    targetHtml='<p class="target'+(q.targetText.length>18?" long":"")+'" lang="en">'+esc(q.targetText)+'</p>'+hintHtml;
+  }
+  var feedback="";
+  if(passed){
+    feedback='<div class="feedback ok"><p class="big">✓ 唸對了，太棒了！</p>'
+      +'<p>'+(state.manualPass?"老師判定通過。":'你唸的是 <strong>'+esc(state.transcript)+'</strong>，發音很清楚！')+'</p>'
+      +(q.explanation?'<p style="color:var(--dim)">'+esc(q.explanation)+'</p>':"")+'</div>';
+  }else if(failed){
+    var chipsHtml="";
+    if(q.part!==3||exhausted){
+      var flags=matchedWordFlags(q.targetText,state.transcript);
+      var chips=q.targetText.split(/\s+/).map(function(word,i){
+        return '<span class="wordchip'+(flags[i]?" on":"")+'">'+esc(word)+'</span>';
+      }).join("");
+      chipsHtml='<p style="color:var(--dim)">綠色的字唸對了，灰色的字再注意：</p><p>'+chips+'</p>';
+    }else{
+      chipsHtml='<p style="color:var(--dim)">再看一次圖片想一想，唸出完整的回答句。</p>';
+    }
+    feedback='<div class="feedback bad"><p class="big">'+(exhausted?"這一題先到這裡，下一題加油！":"差一點點，再試一次！")+'</p>'
+      +'<p>你唸的是 <strong>'+esc(state.transcript||"（沒有聽清楚）")+'</strong>'
+      +(state.bestTranscript&&state.bestTranscript!==state.transcript?'，最好的一次是 <strong>'+esc(state.bestTranscript)+'</strong>':"")+'</p>'
+      +chipsHtml
+      +(exhausted&&q.explanation?'<p style="color:var(--dim)">'+esc(q.explanation)+'</p>':"")
+      +'<div class="actions">'
+      +(!exhausted?'<button type="button" class="small coral" onclick="startListening()">🎤 再唸一次（還剩 '+(3-state.attempts)+' 次）</button>':"")
+      +'<button type="button" class="small" onclick="playExample()">▶ '+(q.part===3&&!exhausted?"再聽一次問題":"聽範例跟唸")+'</button></div></div>';
+  }
+  var manual="";
+  if((!supported||state.manualAvailable||failed)&&!passed){
+    manual='<div class="card"><p style="text-align:center;color:var(--dim);font-weight:800;margin:0">辨識不到時，請老師聽學生唸完後判定：</p>'
+      +'<div class="actions" style="justify-content:center">'
+      +'<button type="button" class="small accent" style="padding:14px 22px;font-size:17px" onclick="judgePass()">✓ 老師判定通過</button>'
+      +'<button type="button" class="small" style="padding:14px 22px;font-size:17px" onclick="skipQuestion()">✕ 還要練習，跳過</button></div></div>';
+  }
+  var isLast=state.index===state.quiz.length-1;
+  var dots=[0,1,2].map(function(i){
+    return '<span class="dot3'+(i<state.attempts?" used":"")+'"></span>';
+  }).join("");
+  var attemptText=passed?("唸了 "+state.attempts+" 次就通過！")
+    :state.attempts===0?"可以唸 3 次，取最好的一次"
+    :exhausted?"已唸滿 3 次，取最好的一次計分"
+    :("已唸 "+state.attempts+" 次，還可以唸 "+(3-state.attempts)+" 次");
+  app().innerHTML =
+    '<div class="row"><button type="button" class="pill" onclick="quitQuiz()">← 結束</button>'
+    +'<strong style="font-size:18px">第 '+(state.index+1)+' / '+state.quiz.length+' 題</strong>'
+    +'<span class="pill">★ '+passedSoFar+'</span></div>'
+    +'<div class="progress"><div style="width:'+((state.index+(passed?1:0))/state.quiz.length*100)+'%"></div></div>'
+    +'<p style="text-align:center;margin:18px 0 0"><span class="partchip">'+PART_LABELS[q.part]+'（第 '+partIndex+' / '+partTotal+' 題）</span>'
+    +(state.practice?' <span class="partchip" style="background:var(--surface);color:var(--dim)">練習模式</span>':"")+'</p>'
+    +'<p class="instruction">'+esc(speakingInstruction(q))+'</p>'
+    +'<p class="hint" style="text-align:center">'+PART_SUBS[q.part]+'・每題可以唸 3 次，取最好的一次</p>'
+    +'<section class="targetcard">'+targetHtml
+    +'<div class="actions" style="justify-content:center">'
+    +'<button type="button" class="small accent" style="padding:13px 22px;font-size:17px" onclick="playExample()">▶ '+(q.part===3&&!passed&&!exhausted?"聽問題":"聽範例發音")+'</button>'
+    +'<button type="button" class="small'+(state.slow?" slow-on":"")+'" style="padding:13px 22px;font-size:17px" onclick="toggleSlow()">慢速'+(state.slow?"開":"關")+'</button></div>'
+    +'<p class="hint">'+(q.part===3?"先聽問題、看圖想一想，再按麥克風回答。":"先聽範例，再按麥克風跟著唸也可以。")+'</p></section>'
+    +'<div class="playwrap"><button type="button" class="mic'+(listening?" listening":"")+'" '+(passed||exhausted||!supported?"disabled":"")+' onclick="'+(listening?"stopListening()":"startListening()")+'">'
+    +'<span class="icon">🎤</span><span class="label">'+(listening?"正在聽你唸…按一下停止":exhausted?"已唸滿 3 次":failed?"再唸一次":"按麥克風開始唸")+'</span></button>'
+    +'<p class="attempts"><span class="dots">'+dots+'</span>'+attemptText+'</p>'
+    +'<p class="heard" id="heardText" role="status">'+(state.interim?"你唸的是："+esc(state.interim):"")+'</p>'
+    +(!supported?'<p class="error" style="text-align:center">這個瀏覽器不支援語音辨識。請先聽範例、跟著大聲唸，再請老師按下方按鈕判定；或換 Chrome、Edge 開啟。</p>':"")
+    +(state.recogError&&supported?'<p class="error" style="text-align:center">'+esc(state.recogError)+'</p>':"")
+    +'</div>'
+    +feedback+manual
+    +'<button type="button" class="primary" '+(canAdvance?"":"disabled")+' onclick="nextQuestion()">'+(isLast?"看成績":"下一題 →")+'</button>'
+    +(!canAdvance?'<p class="hint" style="text-align:center">唸對、或唸滿 3 次之後就能按下一題；辨識不到可請老師判定。</p>':"");
+}
+function showHint(){state.showHint=true;renderQuestion();}
+function playExample(){var q=state.quiz[state.index];if(!q)return;var exhausted=state.phase==="failed"&&state.attempts>=3;speak(q.part===3&&state.phase!=="passed"&&!exhausted?q.promptText:q.targetText,state.slow);}
+function toggleSlow(){state.slow=!state.slow;renderQuestion();}
+function quitQuiz(){stopRecognition();renderHome();}
+function stopRecognition(){if(recognition){try{recognition.abort();}catch(e){}recognition=null;}}
+function startListening(){
+  if(state.phase==="passed"||state.attempts>=3)return;
+  var Ctor=recognitionCtor();
+  if(!Ctor){state.manualAvailable=true;state.recogError="這個瀏覽器不支援語音辨識，請換 Chrome 或 Edge，或請老師人工判定。";renderQuestion();return;}
+  stopSpeak();stopRecognition();
+  finalTranscript="";recogErrorText="";
+  state.recogError="";state.transcript="";state.interim="";
+  var rec=new Ctor();
+  rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onresult=function(event){
+    var interimText="";
+    for(var i=event.resultIndex;i<event.results.length;i++){
+      var result=event.results[i];
+      var text=result[0]?result[0].transcript:"";
+      if(result.isFinal)finalTranscript+=text;else interimText+=text;
+    }
+    state.interim=interimText;
+    var el=document.getElementById("heardText");
+    if(el)el.textContent=interimText?"你唸的是："+interimText:"";
+  };
+  rec.onerror=function(event){
+    var code=event.error||"";
+    if(code==="aborted")return;
+    if(code==="not-allowed"||code==="service-not-allowed"){
+      recogErrorText="麥克風被擋住了：請點瀏覽器網址列旁的圖示允許使用麥克風，或請老師人工判定。";state.manualAvailable=true;
+    }else if(code==="audio-capture"){
+      recogErrorText="找不到麥克風，請檢查裝置，或請老師人工判定。";state.manualAvailable=true;
+    }else if(code==="no-speech"){
+      recogErrorText="沒有聽到聲音，請靠近麥克風，大聲一點再唸一次。";
+    }else if(code==="network"){
+      recogErrorText="語音辨識需要網路，請檢查連線後再試，或請老師人工判定。";state.manualAvailable=true;
+    }else{
+      recogErrorText="辨識出了點問題，請再試一次，或請老師人工判定。";state.manualAvailable=true;
+    }
+    state.recogError=recogErrorText;
+  };
+  rec.onend=function(){
+    recognition=null;
+    var heard=finalTranscript.trim();
+    if(heard){evaluateSpeech(heard);return;}
+    state.interim="";
+    if(state.phase==="listening")state.phase="ready";
+    if(!recogErrorText)state.recogError="沒有聽清楚，請靠近麥克風，大聲一點再唸一次。";
+    renderQuestion();
+  };
+  recognition=rec;
+  try{rec.start();state.phase="listening";renderQuestion();}
+  catch(e){state.recogError="麥克風啟動失敗，請再按一次，或請老師人工判定。";state.manualAvailable=true;renderQuestion();}
+}
+function stopListening(){if(recognition){try{recognition.stop();}catch(e){state.phase="ready";renderQuestion();}}}
+function evaluateSpeech(heard){
+  var q=state.quiz[state.index];
+  state.transcript=heard;state.interim="";state.attempts=Math.min(state.attempts+1,3);
+  var ratio=Math.max(speechMatchRatio(q.targetText,heard),q.part===3?speechMatchRatio(q.spokenText,heard):0);
+  if(ratio>state.bestRatio){state.bestRatio=ratio;state.bestTranscript=heard;}
+  if(isSpeechCorrect(q.targetText,heard)||(q.part===3&&isSpeechCorrect(q.spokenText,heard))){state.manualPass=false;state.phase="passed";}
+  else state.phase="failed";
+  renderQuestion();
+}
+function judgePass(){stopRecognition();state.recogError="";state.manualPass=true;state.phase="passed";renderQuestion();}
+function skipQuestion(){recordAdvance(false,false);}
+function nextQuestion(){
+  var exhausted=state.phase==="failed"&&state.attempts>=3;
+  if(state.phase!=="passed"&&!exhausted)return;
+  recordAdvance(state.phase==="passed",state.manualPass);
+}
+function recordAdvance(passed,manual){
+  stopSpeak();stopRecognition();
+  state.answers.push({question:state.quiz[state.index],transcript:state.bestTranscript||state.transcript,passed:passed,manual:manual,attempts:state.attempts});
+  if(state.index===state.quiz.length-1){finishQuiz();return;}
+  state.index++;resetQuestionState();renderQuestion();
+}
+function finishQuiz(){
+  stopSpeak();stopRecognition();
+  var total=state.answers.length;
+  var correct=state.answers.filter(function(a){return a.passed;}).length;
+  var score=Math.round(correct/total*100);
+  if(!state.practice){
+    var results=loadResults();
+    results.unshift({
+      className:state.className,seatNo:state.seatNo,name:state.name,category:"exam",
+      total:total,correct:correct,score:score,
+      durationSec:Math.round((Date.now()-state.startedAt)/1000),at:new Date().toISOString(),
+      answers:state.answers.map(function(a){
+        return{part:a.question.part,targetText:a.question.targetText,promptText:a.question.promptText||"",transcript:a.transcript,isCorrect:a.passed,manualPass:a.manual,attempts:a.attempts};
+      })
+    });
+    saveResults(results);
+  }
+  var stars=score>=90?3:score>=70?2:score>=50?1:0;
+  var starHtml=[0,1,2].map(function(i){return '<span class="'+(i<stars?"on":"")+'">★</span>';}).join("");
+  var message=score>=90?"你是口說小高手！":score>=70?"唸得很清楚，繼續加油！":score>=50?"不錯的開始，多開口唸會更好！":"沒關係，練習還沒唸好的題目再挑戰一次！";
+  var partStats=[1,2,3].map(function(part){
+    var items=state.answers.filter(function(a){return a.question.part===part;});
+    return{part:part,total:items.length,correct:items.filter(function(a){return a.passed;}).length};
+  }).filter(function(s){return s.total>0;});
+  var partHtml='<div class="partstats">'+partStats.map(function(s){
+    return '<div class="stat"><div class="num">'+s.correct+'<span style="font-size:16px;color:var(--dim)"> / '+s.total+'</span></div><div class="lbl">'+PART_LABELS[s.part]+'</div></div>';
+  }).join("")+'</div>';
+  var review=state.answers.map(function(a,i){
+    var detail=a.manual?"老師判定通過":(a.transcript?"你唸的是："+esc(a.transcript):"還沒唸好，再練習看看");
+    if(a.attempts>0)detail+="（唸了 "+a.attempts+" 次）";
+    return '<li><span class="mark '+(a.passed?"ok":"bad")+'">'+(a.passed?"✓":"✕")+'</span>'
+      +'<div class="grow"><div style="color:var(--accent);font-weight:900;font-size:14px">'+PART_LABELS[a.question.part]
+      +(a.question.part===3?"・"+esc(a.question.promptText):"")+'</div>'
+      +'<strong style="font-size:18px">'+esc(a.question.targetText)+'</strong>'
+      +'<div style="color:var(--dim);font-size:14px">'+detail+'</div></div>'
+      +'<button type="button" class="small" onclick="speakReview('+i+')">▶ 聽範例</button></li>';
+  }).join("");
+  var wrong=total-correct;
+  app().innerHTML =
+    '<div class="score"><div class="stars">'+starHtml+'</div>'
+    +'<p class="score-num">'+score+'<span style="font-size:30px"> 分</span></p>'
+    +'<p style="font-size:21px;font-weight:900;margin:6px 0 0">'+message+'</p>'
+    +'<p style="font-size:18px;font-weight:800;margin:6px 0 0">'+esc(state.className)+' 班 '+esc(state.seatNo)+' 號 '+esc(state.name)+(state.practice?"（練習模式，不計分）":"")+'</p>'
+    +'<p style="color:var(--dim);font-size:18px;margin:4px 0 0">唸對 '+correct+' / '+total+' 題'
+    +(state.practice?"。":"，成績已存在這台裝置，老師可在後台查看。")+'</p>'+partHtml+'</div>'
+    +'<h2>逐題回顧</h2><ul class="review">'+review+'</ul>'
+    +(wrong>0?'<button type="button" class="primary" onclick="retryWrong()">練習還沒唸好的題目（'+wrong+' 題）</button>':"")
+    +'<button type="button" class="secondary" onclick="renderHome()">回首頁再玩一回</button>';
+}
+function speakReview(i){var a=state.answers[i];if(a)speak(a.question.targetText,false);}
+function retryWrong(){
+  state.quiz=state.answers.filter(function(a){return !a.passed;}).map(function(a){return a.question;});
+  state.practice=true;
+  state.index=0;state.answers=[];resetQuestionState();state.startedAt=Date.now();
+  renderQuestion();
+}
+function openAdmin(){state.view="admin";state.notice="";state.error="";if(state.adminAuthed)renderAdmin();else renderAdminLogin();}
+function renderAdminLogin(){
+  app().innerHTML =
+    '<div class="row"><button type="button" class="pill" onclick="renderHome()">← 回測驗首頁</button><strong style="font-size:20px">老師後台</strong><span></span></div>'
+    +'<div class="card" style="text-align:center;padding:36px 24px"><div style="font-size:48px">🔒</div>'
+    +'<p style="font-size:21px;font-weight:900">請輸入後台密碼</p>'
+    +'<p style="color:var(--dim)">預設密碼請向老師索取，登入後可在後台修改。</p>'
+    +'<input type="password" id="adminPw" placeholder="後台密碼" style="max-width:320px;text-align:center" onkeydown="if(event.key===\'Enter\')adminLogin()">'
+    +(state.error?'<p class="error">'+esc(state.error)+'</p>':"")
+    +'<button type="button" class="primary" style="max-width:320px" onclick="adminLogin()">進入後台</button></div>';
+}
+function adminLogin(){
+  var input=document.getElementById("adminPw");
+  if(!input)return;
+  hashPassword(input.value).then(function(hash){
+    if(hash===adminPasswordHash()){state.adminAuthed=true;state.error="";renderAdmin();}
+    else{state.error="密碼不正確，請再試一次。";renderAdminLogin();}
+  });
+}
+function renderAdmin(){
+  var qs=loadQuestions();var rs=loadResults();
+  var active=qs.filter(function(q){return q.active!==false;}).length;
+  var avg=rs.length?Math.round(rs.reduce(function(s,r){return s+r.score;},0)/rs.length):"—";
+  var head='<div class="row"><button type="button" class="pill" onclick="renderHome()">← 回測驗首頁</button><strong style="font-size:20px">老師後台</strong><button type="button" class="pill" onclick="adminLogout()">登出</button></div>'
+    +'<div class="stats">'
+    +'<div class="stat"><div class="num">'+qs.length+'</div><div class="lbl">題目總數</div></div>'
+    +'<div class="stat"><div class="num">'+active+'</div><div class="lbl">啟用中</div></div>'
+    +'<div class="stat"><div class="num">'+rs.length+'</div><div class="lbl">作答次數（本機）</div></div>'
+    +'<div class="stat"><div class="num">'+avg+'</div><div class="lbl">平均分數</div></div></div>'
+    +(state.notice?'<p class="notice">'+esc(state.notice)+'</p>':"")
+    +(state.error?'<p class="error">'+esc(state.error)+'</p>':"")
+    +'<div class="tabs"><button type="button" class="tab'+(state.adminTab==="questions"?" on":"")+'" onclick="adminTab(\'questions\')">題目管理</button>'
+    +'<button type="button" class="tab'+(state.adminTab==="results"?" on":"")+'" onclick="adminTab(\'results\')">作答紀錄</button></div>';
+  app().innerHTML=head+(state.adminTab==="questions"?adminQuestionsHtml(qs):adminResultsHtml(rs));
+}
+function adminLogout(){state.adminAuthed=false;renderHome();}
+function adminTab(t){state.adminTab=t;state.notice="";state.error="";renderAdmin();}
+function adminQuestionsHtml(qs){
+  var html='<div class="actions">'
+    +'<button type="button" class="small coral" onclick="editQuestion(-2)">＋ 新增題目</button>'
+    +'<button type="button" class="small accent" onclick="exportQuestions()">匯出題目 JSON</button>'
+    +'<label class="small" style="cursor:pointer">匯入題目 JSON<input type="file" accept=".json,application/json" style="display:none" onchange="importQuestions(this)"></label>'
+    +'<button type="button" class="small" onclick="resetQuestions()">還原內建題庫</button></div>'
+    +'<div class="actions">'+["all","phonics","rooms","pets","sentences","custom"].map(function(k){
+        return '<button type="button" class="small'+(state.filter===k?" accent":"")+'" onclick="setFilter(\''+k+'\')">'+(k==="all"?"全部":CATEGORIES[k].label)+'</button>';
+      }).join("")+'</div>'
+    +'<input type="text" placeholder="搜尋英文或選項" value="'+esc(state.search)+'" oninput="setSearch(this.value)" style="margin-top:12px">';
+  if(state.editing!==-1)html+=questionFormHtml(qs);
+  var list=qs.map(function(q,i){return {q:q,i:i};}).filter(function(item){
+    if(state.filter!=="all"&&item.q.category!==state.filter)return false;
+    var kw=state.search.trim().toLowerCase();if(!kw)return true;
+    return item.q.spokenText.toLowerCase().indexOf(kw)>=0||item.q.options.some(function(o){return o.toLowerCase().indexOf(kw)>=0;});
+  });
+  if(!list.length)html+='<p style="text-align:center;color:var(--dim);padding:32px 0">沒有符合的題目。</p>';
+  html+=list.map(function(item){
+    var q=item.q,i=item.i;
+    var opts=q.options.map(function(o,j){
+      return '<span style="'+(j===q.correctIndex?"font-weight:900;color:var(--seafoam)":"")+'">'+"ABCD"[j]+'. '+esc(o)+(j===q.correctIndex?" ✓":"")+'</span>';
+    }).join("　");
+    var del=state.confirmDelete===i
+      ? '<button type="button" class="small solid" onclick="deleteQuestion('+i+')">確定刪除</button><button type="button" class="small" onclick="cancelDelete()">取消</button>'
+      : '<button type="button" class="small danger" onclick="askDelete('+i+')">刪除</button>';
+    return '<div class="card'+(q.active===false?" inactive":"")+'">'
+      +'<span class="tag">'+(CATEGORIES[q.category]?CATEGORIES[q.category].label:q.category)+'</span> '
+      +'<span style="color:var(--dim);font-size:14px">'+esc(q.instruction)+'</span>'
+      +(q.active===false?' <span class="tag" style="color:var(--danger)">已停用</span>':"")
+      +'<p style="font-size:20px;font-weight:900;margin:8px 0 4px">'+esc(q.spokenText)+'</p>'
+      +'<p style="color:var(--dim);margin:0">'+opts+'</p>'
+      +'<div class="actions"><button type="button" class="small" onclick="speak(\''+esc(q.spokenText).replace(/'/g,"\\'")+'\',false)">▶ 試聽</button>'
+      +'<button type="button" class="small" onclick="editQuestion('+i+')">編輯</button>'
+      +'<button type="button" class="small" onclick="toggleActive('+i+')">'+(q.active===false?"啟用":"停用")+'</button>'+del+'</div></div>';
+  }).join("");
+  html+='<div class="card"><strong>修改後台密碼</strong>'
+    +'<input type="password" id="newPw" placeholder="新密碼（至少 4 個字）" style="margin-top:10px">'
+    +'<div class="actions"><button type="button" class="small accent" onclick="changePassword()">更新密碼</button></div>'
+    +'<p class="hint">密碼只存在這台裝置的瀏覽器，用來避免學生誤入改題，不是嚴密的安全機制；題目與紀錄也都存在本機，請定期匯出備份。</p></div>';
+  return html;
+}
+function setFilter(k){state.filter=k;renderAdmin();}
+function setSearch(v){state.search=v;var pos=v.length;renderAdmin();var input=document.querySelector('input[placeholder="搜尋英文或選項"]');if(input){input.focus();input.setSelectionRange(pos,pos);}}
+function questionFormHtml(qs){
+  var isNew=state.editing===-2;
+  var q=isNew?{category:"custom",instruction:"大聲唸出下面的英文！",spokenText:"",options:["","","",""],correctIndex:0,explanation:"",active:true}:qs[state.editing];
+  if(!q)return "";
+  var catOptions=["phonics","rooms","pets","sentences","custom"].map(function(k){
+    return '<option value="'+k+'"'+(q.category===k?" selected":"")+'>'+CATEGORIES[k].label+'</option>';
+  }).join("");
+  var optRows=q.options.map(function(o,i){
+    return '<div class="optrow"><label style="font-weight:900;display:flex;align-items:center;gap:4px">'
+      +'<input type="radio" name="correctOpt" value="'+i+'"'+(q.correctIndex===i?" checked":"")+'>'+"ABCD"[i]+'</label>'
+      +'<input type="text" id="opt'+i+'" maxlength="80" value="'+esc(o)+'" placeholder="選項 '+"ABCD"[i]+'"></div>';
+  }).join("");
+  return '<form class="card formcard" onsubmit="return saveQuestion(event)"><strong style="font-size:20px">'+(isNew?"新增題目":"編輯題目")+'</strong>'
+    +'<label class="f" for="qCategory">題型</label><select id="qCategory">'+catOptions+'</select>'
+    +'<label class="f" for="qInstruction">題目說明（學生看得到的中文提示）</label><input type="text" id="qInstruction" maxlength="120" value="'+esc(q.instruction)+'">'
+    +'<label class="f" for="qSpoken">要唸的英文（學生看著唸，範例發音也會唸這個）</label>'
+    +'<div style="display:flex;gap:8px"><input type="text" id="qSpoken" maxlength="300" value="'+esc(q.spokenText)+'" placeholder="例如：Where\'s Mom? She\'s in the kitchen.">'
+    +'<button type="button" class="small accent" onclick="previewSpoken()">▶ 試聽</button></div>'
+    +'<label class="f">四個選項（點左邊圓圈設定正確的中文意思，學生會看到意思提示）</label>'+optRows
+    +'<label class="f" for="qExplanation">唸完後說明（可空白）</label><input type="text" id="qExplanation" maxlength="300" value="'+esc(q.explanation||"")+'">'
+    +'<label style="display:flex;align-items:center;gap:8px;font-weight:800;margin-top:16px"><input type="checkbox" id="qActive"'+(q.active===false?"":" checked")+' style="width:22px;height:22px">啟用這題</label>'
+    +'<div class="actions"><button type="submit" class="small coral" style="padding:13px 28px;font-size:17px">'+(isNew?"新增題目":"儲存修改")+'</button>'
+    +'<button type="button" class="small" onclick="cancelEdit()">取消</button></div></form>';
+}
+function editQuestion(i){state.editing=i;state.notice="";state.error="";renderAdmin();window.scrollTo(0,0);}
+function cancelEdit(){state.editing=-1;renderAdmin();}
+function previewSpoken(){var v=document.getElementById("qSpoken").value.trim();if(v)speak(v,false);}
+function saveQuestion(event){
+  event.preventDefault();
+  var options=[0,1,2,3].map(function(i){return document.getElementById("opt"+i).value.trim();});
+  var instruction=document.getElementById("qInstruction").value.trim();
+  var spoken=document.getElementById("qSpoken").value.trim();
+  var radios=document.getElementsByName("correctOpt");var correct=0;
+  for(var i=0;i<radios.length;i++)if(radios[i].checked)correct=Number(radios[i].value);
+  if(!instruction||!spoken||options.some(function(o){return !o;})){state.error="題目說明、要唸的英文與四個選項都要填寫。";renderAdmin();return false;}
+  if(new Set(options).size!==4){state.error="四個選項不能重複。";renderAdmin();return false;}
+  var q={category:document.getElementById("qCategory").value,instruction:instruction,spokenText:spoken,options:options,correctIndex:correct,explanation:document.getElementById("qExplanation").value.trim(),active:document.getElementById("qActive").checked};
+  var qs=loadQuestions();
+  if(state.editing===-2)qs.push(q);else qs[state.editing]=q;
+  saveQuestions(qs);state.editing=-1;state.error="";state.notice="題目已儲存（存在這台裝置，記得匯出 JSON 備份）。";
+  renderAdmin();return false;
+}
+function toggleActive(i){var qs=loadQuestions();qs[i].active=qs[i].active===false;saveQuestions(qs);renderAdmin();}
+function askDelete(i){state.confirmDelete=i;renderAdmin();}
+function cancelDelete(){state.confirmDelete=-1;renderAdmin();}
+function deleteQuestion(i){var qs=loadQuestions();qs.splice(i,1);saveQuestions(qs);state.confirmDelete=-1;state.notice="題目已刪除。";renderAdmin();}
+function resetQuestions(){localStorage.removeItem(Q_KEY);state.editing=-1;state.notice="已還原為檔案內建題庫。";renderAdmin();}
+function exportQuestions(){
+  var payload={title:"115學年度永安國小四年級上學期第2次口說測驗 口說題庫",exportedAt:new Date().toISOString(),questions:loadQuestions()};
+  download("口說題庫.json",JSON.stringify(payload,null,2),"application/json");
+}
+function importQuestions(input){
+  var file=input.files&&input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var parsed=JSON.parse(String(reader.result));
+      var list=Array.isArray(parsed)?parsed:parsed.questions;
+      if(!Array.isArray(list)||!list.length)throw new Error("empty");
+      var cleaned=list.map(function(q){
+        if(!q||typeof q.spokenText!=="string"||!Array.isArray(q.options)||q.options.length!==4)throw new Error("shape");
+        return {category:CATEGORIES[q.category]&&q.category!=="all"?q.category:"custom",instruction:String(q.instruction||"大聲唸出下面的英文！"),spokenText:q.spokenText,options:q.options.map(String),correctIndex:Math.min(3,Math.max(0,Number(q.correctIndex)||0)),explanation:String(q.explanation||""),active:q.active!==false};
       });
-      $('quiz-best-score').textContent = best === null ? '最高：--' : `最高：${best} / ${q.maxScore} 分`;
-
-      for (let i = 0; i < 3; i++) {
-        const a = q.attempts[i];
-        const card = document.createElement('div');
-        if (a) {
-          const isBest = a.score === best && a.score > 0;
-          card.className = `rounded-xl p-2 border text-center ${isBest ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-slate-200'}`;
-          card.innerHTML = `
-            <div class="text-[11px] font-bold text-slate-500">第 ${i + 1} 次</div>
-            <div class="text-sm font-black ${a.score > 0 ? 'text-emerald-700' : 'text-rose-600'}">${a.score} / ${q.maxScore} 分</div>
-            <div class="text-[10px] text-slate-500 truncate" title="${a.heard}">${a.heard || '(沒聽到)'}</div>
-          `;
-        } else {
-          card.className = 'rounded-xl p-2 border border-dashed border-slate-300 bg-slate-100/60 text-center text-slate-400';
-          card.innerHTML = `<div class="text-[11px] font-bold">第 ${i + 1} 次</div><div class="text-xs mt-1">尚未作答</div>`;
-        }
-        listEl.appendChild(card);
-      }
+      saveQuestions(cleaned);state.editing=-1;state.error="";state.notice="已匯入 "+cleaned.length+" 題，取代目前題庫。";
+    }catch(e){state.error="匯入失敗：檔案格式不正確，請使用後台匯出的題目 JSON。";}
+    renderAdmin();
+  };
+  reader.readAsText(file);
+}
+function changePassword(){
+  var v=document.getElementById("newPw").value.trim();
+  if(v.length<4){state.error="新密碼至少要 4 個字。";renderAdmin();return;}
+  hashPassword(v).then(function(hash){localStorage.setItem(PW_KEY,hash);state.error="";state.notice="後台密碼已更新（只存在這台裝置）。";renderAdmin();});
+}
+function adminResultsHtml(rs){
+  var html='<div class="actions">'
+    +'<button type="button" class="small accent" onclick="exportResultsCsv()" '+(rs.length?"":"disabled")+'>匯出 CSV</button>'
+    +'<button type="button" class="small accent" onclick="exportResultsJson()" '+(rs.length?"":"disabled")+'>匯出 JSON</button>';
+  if(state.confirmClear){
+    html+='<button type="button" class="small solid" onclick="clearResults()">確定清除全部紀錄</button><button type="button" class="small" onclick="cancelClear()">取消</button>';
+  }else{
+    html+='<button type="button" class="small danger" onclick="askClear()" '+(rs.length?"":"disabled")+'>清除全部</button>';
+  }
+  html+='</div><p class="hint">紀錄存在這台裝置的瀏覽器（localStorage）。學生用自己的裝置作答時，紀錄會留在學生裝置上，請學生匯出或截圖回報；全班共用教室電腦時紀錄會集中在這裡。</p>';
+  if(!rs.length)return html+'<p style="text-align:center;color:var(--dim);padding:32px 0">還沒有學生成績，學生完成口試後會出現在這裡。</p>';
+  html+=rs.map(function(r,i){
+    var when=new Date(r.at).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    var who=(r.className?esc(r.className)+" 班 ":"")+(r.seatNo?esc(r.seatNo)+" 號 ":"")+esc(r.name||"（未填姓名）");
+    var detail="";
+    if(Array.isArray(r.answers)&&r.answers.length){
+      detail='<details style="margin-top:10px"><summary style="font-weight:900;color:var(--accent);cursor:pointer">各題結果（'+r.answers.length+' 題）</summary>'
+        +'<ol style="margin:8px 0 0;padding-left:22px;line-height:1.7">'
+        +r.answers.map(function(a){
+          return '<li>'+(a.isCorrect?"✓":"✕")+' <strong>Part '+a.part+'</strong> '+esc(a.targetText)
+            +'<span style="color:var(--dim)">'+(a.manualPass?"・老師判定通過":a.transcript?"・唸「"+esc(a.transcript)+"」":"・未唸出")
+            +(a.attempts?"・"+a.attempts+" 次":"")+'</span></li>';
+        }).join("")+'</ol></details>';
     }
+    return '<div class="card"><div style="display:flex;align-items:center;gap:14px">'
+      +'<div style="text-align:center;width:64px"><div style="font-size:30px;font-weight:900">'+r.score+'</div><div style="color:var(--dim);font-size:14px">分</div></div>'
+      +'<div class="grow"><strong>'+who+'｜'+(CATEGORIES[r.category]?CATEGORIES[r.category].label:esc(r.category))+'</strong>'
+      +'<div style="color:var(--dim);font-size:14px">唸對 '+r.correct+' / '+r.total+' 題・用時 '+r.durationSec+' 秒・'+when+'</div></div>'
+      +'<button type="button" class="small danger" onclick="deleteResult('+i+')">刪除</button></div>'+detail+'</div>';
+  }).join("");
+  return html;
+}
+function exportResultsCsv(){
+  var rs=loadResults();
+  var lines=["時間,班級,座號,姓名,測驗,唸對,總題數,分數,用時(秒),各題結果"].concat(rs.map(function(r){
+    var detail=Array.isArray(r.answers)?r.answers.map(function(a){
+      return "Part "+a.part+" "+a.targetText+"："+(a.isCorrect?"✓":"✕")+(a.manualPass?"(老師判定)":"")+" 唸「"+(a.transcript||"—")+"」("+(a.attempts||0)+"次)";
+    }).join("；"):"";
+    return [new Date(r.at).toLocaleString("zh-TW"),r.className||"（未填）",r.seatNo||"（未填）",r.name||"（未填）",CATEGORIES[r.category]?CATEGORIES[r.category].label:r.category,r.correct,r.total,r.score,r.durationSec,detail]
+      .map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");
+  }));
+  download("口說測驗作答紀錄.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+}
+function exportResultsJson(){download("口說測驗作答紀錄.json",JSON.stringify(loadResults(),null,2),"application/json");}
+function deleteResult(i){var rs=loadResults();rs.splice(i,1);saveResults(rs);state.notice="紀錄已刪除。";renderAdmin();}
+function askClear(){state.confirmClear=true;renderAdmin();}
+function cancelClear(){state.confirmClear=false;renderAdmin();}
+function clearResults(){saveResults([]);state.confirmClear=false;state.notice="作答紀錄已全部清除。";renderAdmin();}
 
-    function cleanupRecordingUI() {
-      state.isRecording = false;
-      $('btn-record').classList.remove('recording-pulse');
-      $('btn-stop-record').classList.add('hidden');
-      stopVolumeMeter();
-      const q = state.questions[state.currentIndex];
-      if (q) {
-        const canRecord = q.attempts.length < 3;
-        $('btn-record').disabled = !canRecord;
-        $('btn-record-label').textContent = canRecord ? '按我開始' : '已唸 3 次';
-      }
-    }
-
-    // 播放示範發音
-    $('btn-play-sample').addEventListener('click', () => {
-      if (!('speechSynthesis' in window)) return;
-      const q = state.questions[state.currentIndex];
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(q.target);
-      utter.lang = 'en-US';
-      utter.rate = 0.85;
-      window.speechSynthesis.speak(utter);
-    });
-
-    // 語音服務遭拒或無法連線時，提供文字備援，避免學生無法完成測驗。
-    function showManualSpeechFallback(question) {
-      let panel = $('manual-speech-fallback');
-      if (!panel) {
-        panel = document.createElement('div');
-        panel.id = 'manual-speech-fallback';
-        panel.className = 'mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-left';
-        panel.innerHTML = `
-          <p class="text-sm font-bold text-amber-900 mb-1">語音辨識服務目前無法使用</p>
-          <p class="text-xs text-amber-800 mb-2">請學生唸出題目後，由老師輸入學生實際唸出的英文，系統會照原本規則評分。</p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="manual-speech-text" type="text" autocomplete="off" placeholder="輸入學生唸出的英文"
-              class="min-w-0 flex-1 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm">
-            <button id="manual-speech-submit" type="button"
-              class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-bold text-white hover:bg-amber-700">送出評分</button>
-          </div>`;
-        $('quiz-interim-text').insertAdjacentElement('afterend', panel);
-        $('manual-speech-submit').addEventListener('click', () => {
-          const text = $('manual-speech-text').value.trim();
-          if (!text) {
-            $('manual-speech-text').focus();
-            return;
-          }
-          const currentQuestion = state.questions[state.currentIndex];
-          if (!currentQuestion || currentQuestion.attempts.length >= 3) return;
-          const result = scoreAttempt([text], currentQuestion);
-          currentQuestion.attempts.push(result);
-          renderAttempts();
-          $('quiz-rec-status').textContent = `文字備援評分：${result.score} / ${currentQuestion.maxScore} 分（輸入：「${result.heard}」）`;
-          panel.classList.add('hidden');
-          $('manual-speech-text').value = '';
-        });
-      }
-      panel.classList.remove('hidden');
-      $('manual-speech-text').value = '';
-      $('manual-speech-text').focus();
-    }
-
-    // 開始/停止錄音
-    // 使用穩定單次/連續辨識混合策略 + 硬體釋放緩衝 + 自動重試上限
-    $('btn-record').addEventListener('click', async () => {
-      const q = state.questions[state.currentIndex];
-      if (state.isRecording || q.attempts.length >= 3) return;
-
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const isAppleMobileDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const isSafariBrowser = /Safari/.test(navigator.userAgent) &&
-        !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
-      const useIPadSafariMode = isAppleMobileDevice && isSafariBrowser;
-      if (!SpeechRec) {
-        $('quiz-rec-status').textContent = '❌ 此瀏覽器不支援語音辨識，請使用最新版 Chrome、Edge 或 Safari。';
-        return;
-      }
-
-      if (!window.isSecureContext) {
-        $('quiz-rec-status').textContent = '❌ 目前不是安全連線。請使用 GitHub Pages 的 https:// 網址開啟。';
-        return;
-      }
-
-      // 若先前有開啟音量測試或示範發音，先關閉並留 250ms 給裝置釋放麥克風
-      const hadActiveAudio = !!state.micStream || !!state.audioContext;
-      stopVolumeMeter();
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-
-      state.isRecording = true;
-      $('btn-record').classList.add('recording-pulse');
-      $('btn-record-label').textContent = '準備中...';
-      $('btn-stop-record').classList.remove('hidden');
-      $('quiz-rec-status').textContent = '⏳ 正在開啟麥克風...';
-      $('quiz-interim-text').textContent = '';
-
-      if (hadActiveAudio) {
-        await new Promise(resolve => setTimeout(resolve, 250));
-      }
-
-      $('quiz-volume-bar').style.width = '100%';
-      $('quiz-volume-bar').classList.add('animate-pulse');
-
-      let finalAlternatives = [];
-      let lastInterim = '';
-      let handled = false;
-      let manuallyStopped = false;
-      state.stopRequested = false;
-      let restartTimer = null;
-      let silenceTimer = null;
-      let hardTimer = null;
-      let startupTimer = null;
-      let restartCount = 0;
-      let networkRetryCount = 0;
-      let currentRec = null;
-
-      const clearTimers = () => {
-        clearTimeout(restartTimer);
-        clearTimeout(silenceTimer);
-        clearTimeout(hardTimer);
-        clearTimeout(startupTimer);
-      };
-
-      const finalizeResult = (message) => {
-        if (handled) return;
-        handled = true;
-        clearTimers();
-        state.isRecording = false;
-        if (state.recognition) {
-          const old = state.recognition;
-          state.recognition = null;
-          try {
-            old.onend = null;
-            old.onerror = null;
-            old.stop();
-          } catch (e) {}
-        }
-        $('quiz-volume-bar').classList.remove('animate-pulse');
-        cleanupRecordingUI();
-
-        if (finalAlternatives.length === 0 && lastInterim) {
-          finalAlternatives = [lastInterim];
-        }
-        if (finalAlternatives.length > 0) {
-          const result = scoreAttempt(finalAlternatives, q);
-          q.attempts.push(result);
-          renderAttempts();
-          $('quiz-rec-status').textContent = result.score === q.maxScore
-            ? `🎉 很棒！聽到「${result.heard}」（${result.score} / ${q.maxScore} 分）`
-            : `👍 聽到「${result.heard}」（${result.score} / ${q.maxScore} 分），還可以再挑戰！`;
-        } else {
-          $('quiz-rec-status').textContent = message || '⚠️ 沒有收到清晰的聲音，請再唸一次！';
-        }
-      };
-
-      const scheduleSilenceFinish = (delayMs = 1500) => {
-        clearTimeout(silenceTimer);
-        silenceTimer = setTimeout(() => {
-          manuallyStopped = true;
-          if (currentRec) {
-            try { currentRec.stop(); } catch (e) { finalizeResult(); }
-          } else {
-            finalizeResult();
-          }
-        }, delayMs);
-      };
-
-      const startRecognition = () => {
-        if (handled || !state.isRecording || manuallyStopped) return;
-        const rec = new SpeechRec();
-        currentRec = rec;
-        state.recognition = rec;
-        rec.lang = 'en-US';
-        rec.continuous = !useIPadSafariMode;
-        rec.interimResults = true;
-        rec.maxAlternatives = 5;
-
-        rec.onstart = () => {
-          clearTimeout(startupTimer);
-          $('btn-record-label').textContent = '收音中...';
-          $('quiz-rec-status').textContent = '🎧 麥克風已開啟，請大聲唸出英文！（唸完可按「說完了」）';
-        };
-
-        rec.onresult = (event) => {
-          let interim = '';
-          let gotFinal = false;
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const res = event.results[i];
-            if (res.isFinal) {
-              gotFinal = true;
-              for (let j = 0; j < res.length; j++) {
-                finalAlternatives.push(res[j].transcript);
-              }
-            } else {
-              interim += res[0].transcript;
-            }
-          }
-          if (interim.trim()) {
-            lastInterim = interim.trim();
-            $('quiz-interim-text').textContent = `即時聽到：${lastInterim}`;
-            scheduleSilenceFinish(1800);
-          } else if (finalAlternatives.length > 0) {
-            $('quiz-interim-text').textContent = `已聽到：${finalAlternatives[0]}`;
-            // 拿到最終結果後縮短等待時間，讓單字題切換更流暢
-            scheduleSilenceFinish(gotFinal ? 900 : 1500);
-          }
-        };
-
-        rec.onerror = (event) => {
-          const err = event.error || '';
-          if (err === 'no-speech' || err === 'aborted') {
-            return;
-          }
-          if (err === 'network') {
-            networkRetryCount++;
-            if (networkRetryCount <= 1 && !useIPadSafariMode) {
-              $('quiz-rec-status').textContent = '網路語音服務短暫中斷，正在重新連線...';
-              return;
-            }
-            manuallyStopped = true;
-            finalizeResult('❌ 語音辨識服務連線失敗，請檢查網路，或使用下方文字備援完成本題。');
-            showManualSpeechFallback(q);
-            return;
-          }
-          if (err === 'not-allowed' || err === 'service-not-allowed') {
-            manuallyStopped = true;
-            const safariHelp = useIPadSafariMode
-              ? '請到 iPad「設定」開啟 Siri 與麥克風權限，並直接用 Safari 分頁開啟網址。'
-              : '請確認瀏覽器網址列已允許麥克風權限。';
-            finalizeResult(`❌ 語音辨識服務遭拒（${err}）。${safariHelp} 可先使用下方文字備援。`);
-            showManualSpeechFallback(q);
-          } else if (err === 'audio-capture') {
-            manuallyStopped = true;
-            finalizeResult('❌ 找不到麥克風裝置，請檢查裝置設定。');
-          } else {
-            manuallyStopped = true;
-            finalizeResult(`⚠️ 語音辨識發生問題（${err || '未知錯誤'}），請再試一次。`);
-          }
-        };
-
-        rec.onend = () => {
-          if (handled || !state.isRecording) return;
-          if (manuallyStopped || state.stopRequested || finalAlternatives.length > 0 || lastInterim) {
-            finalizeResult();
-            return;
-          }
-          if (useIPadSafariMode) {
-            finalizeResult('⚠️ Safari 沒有收到清楚的英文語音，請再按一次錄音。');
-            return;
-          }
-          if (restartCount >= 3) {
-            finalizeResult('⚠️ 沒有收到清晰的聲音，請靠近麥克風再試一次。');
-            return;
-          }
-          restartCount++;
-          restartTimer = setTimeout(() => {
-            if (state.isRecording && !handled && !manuallyStopped) startRecognition();
-          }, 300);
-        };
-
-        try {
-          rec.start();
-          startupTimer = setTimeout(() => {
-            if (!handled && state.isRecording && currentRec === rec) {
-              manuallyStopped = true;
-              finalizeResult(useIPadSafariMode
-                ? '⚠️ iPad Safari 語音辨識啟動逾時，請確認 Siri 已開啟並使用 Safari 一般分頁。'
-                : '⚠️ 麥克風啟動逾時，請確認麥克風權限與網路連線正常。');
-            }
-          }, 8000);
-        } catch (e) {
-          restartTimer = setTimeout(() => {
-            if (state.isRecording && !handled && !manuallyStopped) startRecognition();
-          }, 500);
-        }
-      };
-
-      // 最長 15 秒，避免頁面長時間佔用麥克風
-      hardTimer = setTimeout(() => {
-        manuallyStopped = true;
-        if (currentRec) {
-          try { currentRec.stop(); } catch (e) { finalizeResult(); }
-        } else {
-          finalizeResult();
-        }
-      }, 15000);
-
-      startRecognition();
-    });
-
-    $('btn-stop-record').addEventListener('click', () => {
-      if (state.recognition && state.isRecording) {
-        state.stopRequested = true;
-        try { state.recognition.stop(); } catch (e) {}
-      }
-    });
-
-    $('btn-prev-q').addEventListener('click', () => {
-      if (state.currentIndex > 0) {
-        state.currentIndex--;
-        renderQuestion();
-      }
-    });
-
-    $('btn-next-q').addEventListener('click', () => {
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex++;
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
-    });
-
-    // 結算與儲存成績
-    function getBestScore(q) {
-      if (!q.attempts.length) return 0;
-      return Math.max(...q.attempts.map(a => a.score));
-    }
-
-    function finishQuiz() {
-      cleanupRecordingUI();
-      let p1 = 0, p2 = 0, p3 = 0;
-      const details = state.questions.map((q, idx) => {
-        const best = getBestScore(q);
-        if (q.part === 1) p1 += best;
-        else if (q.part === 2) p2 += best;
-        else p3 += best;
-        return {
-          num: idx + 1,
-          part: q.partLabel,
-          target: q.target,
-          bestScore: best,
-          maxScore: q.maxScore,
-          attempts: q.attempts,
-        };
-      });
-      const total = p1 + p2 + p3;
-
-      const record = {
-        id: Date.now().toString(),
-        className: state.student.className,
-        seat: state.student.seat,
-        name: state.student.name,
-        p1, p2, p3, total,
-        details,
-        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
-      };
-
-      saveRecord(record);
-
-      $('result-student-info').textContent = `${record.className} 班・${record.seat} 號・${record.name}`;
-      $('result-total-score').textContent = total;
-      $('result-p1').textContent = p1;
-      $('result-p2').textContent = p2;
-      $('result-p3').textContent = p3;
-
-      const breakdownEl = $('result-breakdown');
-      breakdownEl.innerHTML = details.map(d => `
-        <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3.5 py-2 border border-slate-200 text-xs">
-          <div>
-            <span class="font-bold text-ocean-700">#${d.num}</span>
-            <span class="text-slate-400 mx-1">|</span>
-            <span class="font-bold text-slate-800">${d.target}</span>
-          </div>
-          <span class="font-black ${d.bestScore === d.maxScore ? 'text-emerald-600' : 'text-amber-600'}">${d.bestScore} / ${d.maxScore}</span>
-        </div>
-      `).join('');
-
-      showView('view-result');
-    }
-
-    function loadRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveRecord(record) {
-      const list = loadRecords();
-      list.unshift(record);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    $('btn-back-home').addEventListener('click', () => {
-      $('input-seat').value = '';
-      $('input-name').value = '';
-      showView('view-login');
-    });
-
-    // ==================== 教師後台邏輯 ====================
-    $('btn-open-admin').addEventListener('click', () => {
-      $('input-admin-pwd').value = '';
-      $('admin-login-error').classList.add('hidden');
-      showView('view-admin-login');
-    });
-
-    $('btn-admin-cancel').addEventListener('click', () => showView('view-login'));
-
-    $('btn-admin-submit').addEventListener('click', () => {
-      const pwd = $('input-admin-pwd').value;
-      if (pwd === ADMIN_PWD) {
-        renderAdminDashboard();
-        showView('view-admin-dashboard');
-      } else {
-        const e = $('admin-login-error');
-        e.textContent = '密碼錯誤，請再試一次。';
-        e.classList.remove('hidden');
-      }
-    });
-
-    $('btn-admin-logout').addEventListener('click', () => showView('view-login'));
-
-    function renderAdminDashboard() {
-      const records = loadRecords();
-      const classSet = new Set(records.map(r => r.className));
-      const selectEl = $('admin-filter-class');
-      const currentFilter = selectEl.value;
-      selectEl.innerHTML = '<option value="ALL">全部班級</option>';
-      Array.from(classSet).sort().forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = `${c} 班`;
-        selectEl.appendChild(opt);
-      });
-      if (classSet.has(currentFilter)) selectEl.value = currentFilter;
-
-      const filterClass = selectEl.value;
-      const keyword = $('admin-search').value.trim().toLowerCase();
-
-      const filtered = records.filter(r => {
-        if (filterClass !== 'ALL' && r.className !== filterClass) return false;
-        if (keyword && !`${r.name} ${r.seat}`.toLowerCase().includes(keyword)) return false;
-        return true;
-      });
-
-      $('admin-total-count').textContent = records.length;
-      const tbody = $('admin-table-body');
-      tbody.innerHTML = '';
-
-      if (filtered.length === 0) {
-        $('admin-empty-hint').classList.remove('hidden');
-        return;
-      }
-      $('admin-empty-hint').classList.add('hidden');
-
-      filtered.forEach(r => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-ocean-50/50 transition';
-        tr.innerHTML = `
-          <td class="py-3 px-3 font-bold">${r.className}</td>
-          <td class="py-3 px-3 font-bold">${r.seat}</td>
-          <td class="py-3 px-3 font-bold text-ocean-900">${r.name}</td>
-          <td class="py-3 px-3 text-center">${r.p1}</td>
-          <td class="py-3 px-3 text-center">${r.p2}</td>
-          <td class="py-3 px-3 text-center">${r.p3}</td>
-          <td class="py-3 px-3 text-center font-black text-ocean-700">${r.total}</td>
-          <td class="py-3 px-3 text-xs text-slate-500">${r.timestamp}</td>
-          <td class="py-3 px-3 text-right">
-            <button data-id="${r.id}" class="btn-view-detail text-xs font-bold text-ocean-600 hover:underline mr-2">明細</button>
-            <button data-id="${r.id}" class="btn-del-record text-xs font-bold text-rose-600 hover:underline">刪除</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      tbody.querySelectorAll('.btn-view-detail').forEach(btn => {
-        btn.addEventListener('click', () => openDetailModal(btn.dataset.id));
-      });
-      tbody.querySelectorAll('.btn-del-record').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const list = loadRecords().filter(x => x.id !== btn.dataset.id);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-          renderAdminDashboard();
-        });
-      });
-    }
-
-    $('admin-filter-class').addEventListener('change', renderAdminDashboard);
-    $('admin-search').addEventListener('input', renderAdminDashboard);
-
-    function openDetailModal(id) {
-      const r = loadRecords().find(x => x.id === id);
-      if (!r) return;
-      $('modal-detail-title').textContent = `${r.className} 班 ${r.seat} 號 ${r.name}（總分 ${r.total} / 20）`;
-      $('modal-detail-body').innerHTML = r.details.map(d => `
-        <div class="flex items-center justify-between bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs">
-          <div>
-            <div class="font-bold text-ocean-900">#${d.num} ${d.part}：${d.target}</div>
-            <div class="text-slate-500 mt-0.5">作答：${d.attempts.map((a, i) => `第${i + 1}次「${a.heard}」(${a.score})`).join(' / ') || '未作答'}</div>
-          </div>
-          <span class="font-black text-sm ${d.bestScore === d.maxScore ? 'text-emerald-600' : 'text-amber-600'}">${d.bestScore}/${d.maxScore}</span>
-        </div>
-      `).join('');
-      $('modal-detail').classList.remove('hidden');
-    }
-
-    $('btn-close-modal').addEventListener('click', () => $('modal-detail').classList.add('hidden'));
-
-    $('btn-clear-records').addEventListener('click', () => $('modal-confirm').classList.remove('hidden'));
-    $('btn-confirm-cancel').addEventListener('click', () => $('modal-confirm').classList.add('hidden'));
-    $('btn-confirm-yes').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      $('modal-confirm').classList.add('hidden');
-      renderAdminDashboard();
-    });
-
-    // 匯出 CSV
-    $('btn-export-csv').addEventListener('click', () => {
-      const records = loadRecords();
-      if (!records.length) return;
-      const header = ['班級', '座號', '姓名', 'Part1發音(6)', 'Part2單字(10)', 'Part3句子(4)', '總分(20)', '完成時間'];
-      const rows = records.map(r => [r.className, r.seat, r.name, r.p1, r.p2, r.p3, r.total, `"${r.timestamp}"`]);
-      const csv = '\uFEFF' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '115學年度永安國小四年級英語口說成績.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-  </script>
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+renderHome();
+</script>
 </body>
 </html>
