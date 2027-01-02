@@ -875,92 +875,70 @@
     });
 
     // 開始/停止錄音
+    // 使用連續辨識 + 靜音後結束 + 意外 onend 自動重啟，降低短暫中斷。
     $('btn-record').addEventListener('click', async () => {
       const q = state.questions[state.currentIndex];
       if (state.isRecording || q.attempts.length >= 3) return;
 
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        $('quiz-rec-status').textContent = '❌ 此瀏覽器不支援語音辨識，請改用 Chrome 或 Safari。';
+        $('quiz-rec-status').textContent = '❌ 此瀏覽器不支援語音辨識，請使用最新版 Chrome 或 Edge。';
         return;
       }
 
-      // 先確保首頁測試麥克風已完全釋放，避免 GitHub Pages / 手機裝置搶佔麥克風導致中斷
+      const hadMicStream = !!state.micStream || !!state.audioContext;
       stopVolumeMeter();
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
 
       state.isRecording = true;
       $('btn-record').classList.add('recording-pulse');
-      $('btn-record-label').textContent = '收音中...';
+      $('btn-record-label').textContent = '準備中...';
       $('btn-stop-record').classList.remove('hidden');
-      $('quiz-rec-status').textContent = '🎧 正在聽你唸...請大聲說出來！（唸完可按下方停止）';
+      $('quiz-rec-status').textContent = '⏳ 正在開啟麥克風...';
       $('quiz-interim-text').textContent = '';
 
-      // 錄音期間改用 CSS 動畫提示，不再同時開啟第二條 getUserMedia 音訊流，大幅降低中斷機率
+      if (hadMicStream) await new Promise(resolve => setTimeout(resolve, 350));
+
+      $('btn-record-label').textContent = '收音中...';
+      $('quiz-rec-status').textContent = '🎧 正在聽你唸...可連續說話，唸完請按「說完了」。';
       $('quiz-volume-bar').style.width = '100%';
       $('quiz-volume-bar').classList.add('animate-pulse');
-
-      const rec = new SpeechRec();
-      state.recognition = rec;
-      rec.lang = 'en-US';
-      rec.continuous = true; // 避免學生稍作停頓就自動中斷
-      rec.interimResults = true;
-      rec.maxAlternatives = 5;
 
       let finalAlternatives = [];
       let lastInterim = '';
       let handled = false;
-      let autoStopTimer = null;
+      let manuallyStopped = false;
+      state.stopRequested = false;
+      let restartTimer = null;
+      let silenceTimer = null;
+      let hardTimer = null;
+      let restartCount = 0;
+      let currentRec = null;
 
-      // 最長錄音 8 秒後自動結束，避免一直掛著
-      const maxTimer = setTimeout(() => {
-        if (state.recognition && !handled) {
-          try { state.recognition.stop(); } catch (e) {}
-        }
-      }, 8000);
-
-      rec.onresult = (event) => {
-        let interim = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const res = event.results[i];
-          if (res.isFinal) {
-            for (let j = 0; j < res.length; j++) {
-              finalAlternatives.push(res[j].transcript);
-            }
-          } else {
-            interim += res[0].transcript;
-          }
-        }
-        if (interim) {
-          lastInterim = interim.trim();
-          $('quiz-interim-text').textContent = `即時聽到：${lastInterim}`;
-        } else if (finalAlternatives.length > 0) {
-          $('quiz-interim-text').textContent = `已聽到：${finalAlternatives[0]}`;
-        }
-
-        // 只要已經聽到內容，停頓 1.2 秒就自動幫學生送出評分
-        if (autoStopTimer) clearTimeout(autoStopTimer);
-        if (finalAlternatives.length > 0 || lastInterim) {
-          autoStopTimer = setTimeout(() => {
-            if (state.recognition && !handled) {
-              try { state.recognition.stop(); } catch (e) {}
-            }
-          }, 1200);
-        }
+      const clearTimers = () => {
+        clearTimeout(restartTimer);
+        clearTimeout(silenceTimer);
+        clearTimeout(hardTimer);
       };
 
-      const finalizeResult = (errorMsg) => {
+      const finalizeResult = (message) => {
         if (handled) return;
         handled = true;
-        clearTimeout(maxTimer);
-        if (autoStopTimer) clearTimeout(autoStopTimer);
+        clearTimers();
+        state.isRecording = false;
+        if (state.recognition) {
+          const old = state.recognition;
+          state.recognition = null;
+          try { old.onend = null; old.stop(); } catch (e) {}
+        }
         $('quiz-volume-bar').classList.remove('animate-pulse');
         cleanupRecordingUI();
 
-        // 若中途意外中斷但已經有聽到文字，直接用已聽到的文字評分
         if (finalAlternatives.length === 0 && lastInterim) {
           finalAlternatives = [lastInterim];
         }
-
         if (finalAlternatives.length > 0) {
           const result = scoreAttempt(finalAlternatives, q);
           q.attempts.push(result);
@@ -968,41 +946,118 @@
           $('quiz-rec-status').textContent = result.score === q.maxScore
             ? `🎉 很棒！聽到「${result.heard}」（${result.score} / ${q.maxScore} 分）`
             : `👍 聽到「${result.heard}」（${result.score} / ${q.maxScore} 分），還可以再挑戰！`;
-          return;
-        }
-
-        $('quiz-rec-status').textContent = errorMsg || '⚠️ 沒有收到清晰的聲音，請再唸一次！';
-      };
-
-      rec.onerror = (event) => {
-        if (event.error === 'no-speech') {
-          finalizeResult('⚠️ 沒有聽到聲音喔，請靠近麥克風再唸一次！');
-        } else if (event.error === 'not-allowed') {
-          finalizeResult('❌ 麥克風權限被拒絕，請在瀏覽器網址列點選「允許」。');
-        } else if (event.error === 'audio-capture') {
-          finalizeResult('❌ 找不到麥克風裝置，請檢查裝置設定。');
-        } else if (event.error === 'network') {
-          finalizeResult('⚠️ 網路連線不穩導致語音辨識中斷，請再試一次。');
-        } else if (event.error === 'aborted') {
-          finalizeResult('⚠️ 收音被裝置中斷，請再按一次麥克風重試。');
         } else {
-          finalizeResult('⚠️ 辨識中斷，請再按一次麥克風重試。');
+          $('quiz-rec-status').textContent = message || '⚠️ 沒有收到清晰的聲音，請再唸一次！';
         }
       };
 
-      rec.onend = () => {
-        finalizeResult();
+      const scheduleSilenceFinish = () => {
+        clearTimeout(silenceTimer);
+        // 收到語音後，連續 2.2 秒沒有新結果才結束，避免句子中間停頓被截斷。
+        silenceTimer = setTimeout(() => {
+          manuallyStopped = true;
+          if (currentRec) {
+            try { currentRec.stop(); } catch (e) { finalizeResult(); }
+          } else {
+            finalizeResult();
+          }
+        }, 2200);
       };
 
-      try {
-        rec.start();
-      } catch (e) {
-        finalizeResult('⚠️ 麥克風啟動失敗，請稍等一秒再按一次。');
-      }
+      const startRecognition = () => {
+        if (handled || !state.isRecording || manuallyStopped) return;
+        const rec = new SpeechRec();
+        currentRec = rec;
+        state.recognition = rec;
+        rec.lang = 'en-US';
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 5;
+
+        rec.onresult = (event) => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) {
+              for (let j = 0; j < res.length; j++) {
+                finalAlternatives.push(res[j].transcript);
+              }
+            } else {
+              interim += res[0].transcript;
+            }
+          }
+          if (interim.trim()) {
+            lastInterim = interim.trim();
+            $('quiz-interim-text').textContent = `即時聽到：${lastInterim}`;
+            scheduleSilenceFinish();
+          } else if (finalAlternatives.length > 0) {
+            $('quiz-interim-text').textContent = `已聽到：${finalAlternatives.join('、')}`;
+            scheduleSilenceFinish();
+          }
+        };
+
+        rec.onerror = (event) => {
+          const err = event.error || '';
+          // no-speech / network / aborted 有時是瀏覽器服務短暫中斷，交由 onend 重啟。
+          if (['no-speech', 'network', 'aborted'].includes(err)) {
+            if (err === 'network') {
+              $('quiz-rec-status').textContent = '網路語音服務短暫中斷，正在嘗試重新連線...';
+            }
+            return;
+          }
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            manuallyStopped = true;
+            finalizeResult('❌ 麥克風或語音辨識權限被拒絕，請在網址列允許麥克風，並確認使用 HTTPS。');
+          } else if (err === 'audio-capture') {
+            manuallyStopped = true;
+            finalizeResult('❌ 找不到麥克風裝置，請檢查裝置設定。');
+          } else {
+            manuallyStopped = true;
+            finalizeResult(`⚠️ 語音辨識發生問題（${err || '未知錯誤'}），請再試一次。`);
+          }
+        };
+
+        rec.onend = () => {
+          if (handled || !state.isRecording) return;
+          if (manuallyStopped || state.stopRequested) { finalizeResult(); return; }
+          // 有些瀏覽器會自行結束一次辨識工作；仍在錄音時自動開新工作。
+          if (restartCount >= 12) {
+            finalizeResult('⚠️ 語音服務多次中斷，請檢查網路後再試一次。');
+            return;
+          }
+          restartCount++;
+          restartTimer = setTimeout(() => {
+            if (state.isRecording && !handled && !manuallyStopped) startRecognition();
+          }, 300);
+        };
+
+        try {
+          rec.start();
+        } catch (e) {
+          // InvalidStateError 常見於前一個辨識工作尚未完全結束，稍後重試。
+          restartTimer = setTimeout(() => {
+            if (state.isRecording && !handled && !manuallyStopped) startRecognition();
+          }, 500);
+        }
+      };
+
+      // 最長 25 秒，避免頁面長時間佔用麥克風；一般情況以靜音判斷結束。
+      hardTimer = setTimeout(() => {
+        manuallyStopped = true;
+        if (currentRec) {
+          try { currentRec.stop(); } catch (e) { finalizeResult(); }
+        } else {
+          finalizeResult();
+        }
+      }, 25000);
+
+      startRecognition();
     });
 
     $('btn-stop-record').addEventListener('click', () => {
-      if (state.recognition) {
+      if (state.recognition && state.isRecording) {
+        // 使用者主動停止：不再自動重啟，並保留最後辨識結果。
+        state.stopRequested = true;
         try { state.recognition.stop(); } catch (e) {}
       }
     });
