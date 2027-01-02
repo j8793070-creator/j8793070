@@ -886,43 +886,16 @@
         return;
       }
 
-      // GitHub Pages 必須透過 HTTPS（或 localhost）才能取得麥克風。
+      // SpeechRecognition 會自行向瀏覽器申請麥克風。
+      // 不要先呼叫 getUserMedia：同時開啟兩套收音流程可能造成裝置占用，
+      // 也避免等待 getUserMedia 後再啟動辨識時卡在「正在開啟麥克風」。
       if (!window.isSecureContext) {
-        $('quiz-rec-status').textContent = '❌ 目前頁面不是安全連線。請使用 GitHub Pages 的 https:// 網址開啟，不要用 http:// 或直接開啟 HTML 檔。';
-        return;
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        $('quiz-rec-status').textContent = '❌ 此瀏覽器無法存取麥克風。請更新 Chrome／Edge，並確認網站使用 HTTPS。';
+        $('quiz-rec-status').textContent = '❌ 目前不是安全連線。請使用 GitHub Pages 的 https:// 網址開啟。';
         return;
       }
 
-      // 先由使用者點擊事件直接向瀏覽器申請麥克風權限。
-      // 保留取得的串流直到本次辨識結束，避免剛授權後又立即關閉麥克風。
+      // 關閉先前的音量測試串流，讓語音辨識獨占麥克風。
       stopVolumeMeter();
-      try {
-        state.micStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: state.sensitivity !== 'high',
-            autoGainControl: true
-          }
-        });
-      } catch (micError) {
-        const reason = micError && micError.name;
-        let message = '❌ 無法開啟麥克風。';
-        if (reason === 'NotAllowedError' || reason === 'SecurityError') {
-          message += '請點網址列左側的鎖頭／網站設定，將「麥克風」改成「允許」，再重新整理頁面。';
-        } else if (reason === 'NotFoundError' || reason === 'DevicesNotFoundError') {
-          message += '找不到麥克風，請確認裝置已連接並可正常使用。';
-        } else if (reason === 'NotReadableError' || reason === 'TrackStartError') {
-          message += '麥克風可能正被其他程式使用，請關閉其他錄音或視訊程式後重試。';
-        } else {
-          message += `請檢查瀏覽器及系統麥克風權限（${reason || '未知原因'}）。`;
-        }
-        $('quiz-rec-status').textContent = message;
-        cleanupRecordingUI();
-        return;
-      }
 
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -934,8 +907,6 @@
       $('btn-stop-record').classList.remove('hidden');
       $('quiz-rec-status').textContent = '⏳ 正在開啟麥克風...';
       $('quiz-interim-text').textContent = '';
-
-      if (hadMicStream) await new Promise(resolve => setTimeout(resolve, 350));
 
       $('btn-record-label').textContent = '收音中...';
       $('quiz-rec-status').textContent = '🎧 正在聽你唸...可連續說話，唸完請按「說完了」。';
@@ -950,6 +921,7 @@
       let restartTimer = null;
       let silenceTimer = null;
       let hardTimer = null;
+      let startupTimer = null;
       let restartCount = 0;
       let currentRec = null;
 
@@ -957,6 +929,7 @@
         clearTimeout(restartTimer);
         clearTimeout(silenceTimer);
         clearTimeout(hardTimer);
+        clearTimeout(startupTimer);
       };
 
       const finalizeResult = (message) => {
@@ -1009,6 +982,12 @@
         rec.continuous = true;
         rec.interimResults = true;
         rec.maxAlternatives = 5;
+
+        rec.onstart = () => {
+          clearTimeout(startupTimer);
+          $('btn-record-label').textContent = '收音中...';
+          $('quiz-rec-status').textContent = '🎧 麥克風已開啟，請清楚唸出英文；唸完請按「說完了」。';
+        };
 
         rec.onresult = (event) => {
           let interim = '';
@@ -1069,11 +1048,17 @@
 
         try {
           rec.start();
+          startupTimer = setTimeout(() => {
+            if (!handled && state.isRecording && currentRec === rec) {
+              manuallyStopped = true;
+              finalizeResult('⚠️ 麥克風啟動逾時，語音辨識服務沒有回應。請確認使用最新版 Chrome／Edge、網站麥克風權限已允許，並檢查網路是否可連線至語音服務。');
+            }
+          }, 8000);
         } catch (e) {
-          // InvalidStateError 常見於前一個辨識工作尚未完全結束，稍後重試。
+          // 若辨識物件尚未完全結束，短暫等待後再建立新工作。
           restartTimer = setTimeout(() => {
             if (state.isRecording && !handled && !manuallyStopped) startRecognition();
-          }, 500);
+          }, 700);
         }
       };
 
